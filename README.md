@@ -7,7 +7,7 @@ throwaway resources it makes itself, and reports which policy type blocked each 
 nothing did. It never works out what a policy means. It makes the real call and reads AWS's
 own answer.
 
-> **Status: run twice against AWS, in one sandbox.** On 31 December 2026 (UTC) both runs gave the
+> **Status: run three times against AWS, in one sandbox.** On 31 December 2026 (UTC) every run gave the
 > results in the table under [What the sandbox should show](#what-the-sandbox-should-show). What
 > that does and does not confirm is listed under [Proven so far](#proven-so-far).
 >
@@ -204,6 +204,10 @@ Two live runs were made on 31 December 2026 (UTC), in `us-east-1`, against a san
 `terraform/` as it stands: two new member accounts, with Terraform 1.11 and Python 3.13 on Windows.
 The first run had the two gaps open, the second had them closed.
 
+A third run the same day used the staged path (`stage`, `probe --staged`, `cleanup`) against the
+same policies with the gaps closed. It gave the second run's 12 results again, each from the same
+policy, and a second `probe --staged` on the same canaries was refused.
+
 What those runs showed:
 
 1. **The wording was readable.** All 24 results named exactly one layer or went through. None read
@@ -225,8 +229,9 @@ What they did not show:
 2. **A weak setup.** Nobody has yet removed a guardrail and checked that the tool reports ALLOWED
    and puts things back.
 3. **Taking the sandbox down.** `terraform destroy` has not been tried.
-4. **The staged run.** `stage` and `probe --staged` pass their tests against the simulated AWS,
-   and have not run against the real one.
+4. **The staged run against someone else's policy.** It has run once, against this sandbox's own
+   policies, which exempt the operator and blocked every call. A policy that stops the operator
+   after staging, and an undo that has to wait for `cleanup`, are covered only by the tests.
 5. **The cost of a run.** It has not been measured.
 6. **The GitHub Action.** It has not run on GitHub.
 7. **Other Regions, and wording on other days.** AWS can change a message, and anything unfamiliar
