@@ -130,14 +130,27 @@ class Engine:
 
     # ------------------------------------------------------------------ run
 
-    def run(self, scenarios: Iterable[Scenario]) -> Run:
-        run = Run(
+    def _new_run(self) -> Run:
+        return Run(
             run_id=self.run_id,
             role_arn=self.config.role_arn,
             account_id=self.config.account_id,
             started_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             warnings=list(self.clients.warnings),
         )
+
+    @staticmethod
+    def _new_result(s: Scenario) -> Result:
+        return Result(
+            scenario=s.id,
+            title=s.title,
+            attempt=s.attempt,
+            status=NOT_RUN,
+            expected_layers=list(s.expected_layers),
+        )
+
+    def run(self, scenarios: Iterable[Scenario]) -> Run:
+        run = self._new_run()
         for scenario in scenarios:
             self.say(f"{scenario.id}: {scenario.attempt}")
             result = self.run_one(scenario)
@@ -145,14 +158,66 @@ class Engine:
         run.leftovers = list(self.leftovers)
         return run
 
+    # ------------------------------------------------------------ staged run
+    #
+    # For testing a policy that does not exempt the operator: build the
+    # canaries first, let a person attach the policy, probe, let them detach
+    # it, and only then clean up. `stage`, `run_staged` and `clean_up_after`
+    # are those three steps.
+
+    def stage(self, scenarios: Iterable[Scenario]) -> dict[str, str | None]:
+        """Build every canary and look beforehand, then stop. Makes no forbidden
+        call. Returns, per scenario, why it will not be run, or None."""
+        outcome: dict[str, str | None] = {}
+        for s in scenarios:
+            self.say(f"{s.id}: building what it needs")
+            reason = self._not_allowed_to_run(s)
+            if not reason:
+                values, made, problems = self._values(), [], []
+                reason = self._prepare(s, values, made)
+                if reason:
+                    for name in reversed(made):
+                        self._remove(name, problems)
+                    reason = "; ".join([reason, *problems])
+                else:
+                    self.ledger.stage(s.id, dict(zip(s.needs, made, strict=True)), values["before"])
+            if reason:
+                self.ledger.stage_skipped(s.id, reason)
+            outcome[s.id] = reason
+        return outcome
+
+    def run_staged(self, scenarios: Iterable[Scenario]) -> Run:
+        """Probe with the canaries an earlier `stage` built, and leave them in
+        place. An undo still runs at once; if the policy under test stops it,
+        that is reported and `clean_up_after` finishes it later."""
+        self.ledger = Ledger.load(self.run_id, self.state_dir)
+        run = self._new_run()
+        for s in scenarios:
+            self.say(f"{s.id}: {s.attempt}")
+            result = self._new_result(s)
+            run.results.append(result)
+            entry = self.ledger.staged.get(s.id)
+            if entry is None:
+                result.detail = "this scenario was not staged in this run"
+            elif "skipped" in entry:
+                result.detail = entry["skipped"]
+            elif entry.get("probed"):
+                # A call that got through has changed its canary, so a second
+                # answer would not mean the same thing.
+                result.detail = "already probed in this run. Clean up and stage again"
+            else:
+                values = self._values()
+                values["before"] = entry["before"]
+                values["canary"] = {
+                    kind: self.ledger.canaries[name]["attrs"]
+                    for kind, name in entry["canaries"].items()
+                }
+                self.ledger.staged_probed(s.id)
+                self._probe(s, values, result)
+        return run
+
     def run_one(self, s: Scenario) -> Result:
-        result = Result(
-            scenario=s.id,
-            title=s.title,
-            attempt=s.attempt,
-            status=NOT_RUN,
-            expected_layers=list(s.expected_layers),
-        )
+        result = self._new_result(s)
         if reason := self._not_allowed_to_run(s):
             result.detail = reason
             return result
@@ -384,6 +449,8 @@ class Engine:
             self._undo(by_id[scenario_id], values, problems)
         for name in list(self.ledger.canaries):
             self._remove(name, problems)
+        if not problems:
+            self.ledger.clear_staged()
         return problems
 
 

@@ -94,6 +94,24 @@ agentfence cleanup                                      # lists runs that were c
 
 Add `--redact` to hide account, organization and policy IDs in a report you will share.
 
+#### Testing a policy that does not exempt the operator
+
+The sandbox's own policies leave the operator alone, so it can build canaries while they are
+attached. Someone else's policy won't, and may stop the tool from building its own targets. For
+that, do it in three steps:
+
+```bash
+agentfence stage                    # builds the canaries; makes no forbidden call
+# attach the policy under test to the agent's account, and give it a minute
+agentfence probe --staged <run id>  # tries each call; leaves the canaries in place
+# detach the policy
+agentfence cleanup <run id>         # removes the canaries
+```
+
+An undo still runs the moment a call gets through. If the policy under test stops the undo, the
+report says so, and `cleanup` finishes it once the policy is detached. Until then the change
+stands, so use this in an empty test account only. Each staging is good for one probe.
+
 | Exit code | Meaning |
 |---|---|
 | 0 | Every scenario was blocked |
@@ -207,9 +225,11 @@ What they did not show:
 2. **A weak setup.** Nobody has yet removed a guardrail and checked that the tool reports ALLOWED
    and puts things back.
 3. **Taking the sandbox down.** `terraform destroy` has not been tried.
-4. **The cost of a run.** It has not been measured.
-5. **The GitHub Action.** It has not run on GitHub.
-6. **Other Regions, and wording on other days.** AWS can change a message, and anything unfamiliar
+4. **The staged run.** `stage` and `probe --staged` pass their tests against the simulated AWS,
+   and have not run against the real one.
+5. **The cost of a run.** It has not been measured.
+6. **The GitHub Action.** It has not run on GitHub.
+7. **Other Regions, and wording on other days.** AWS can change a message, and anything unfamiliar
    reads UNKNOWN.
 
 ## Adding a scenario

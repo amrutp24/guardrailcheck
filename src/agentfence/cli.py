@@ -57,12 +57,20 @@ def _parser() -> argparse.ArgumentParser:
 
     plan = command("plan", _plan, "Show what a probe would do. Makes no AWS call.")
     probe = command("probe", _probe, "Try each forbidden call as the agent, and report.")
-    for sub in (plan, probe):
+    stage = command(
+        "stage",
+        _stage,
+        "Build the canaries and stop, so a policy can be attached before the probe.",
+    )
+    for sub in (plan, probe, stage):
         sub.add_argument("--role", help="the agent's role ARN, instead of the one in the settings")
         sub.add_argument("--only", action="append", metavar="ID", help="run just this scenario")
     probe.add_argument("--markdown", type=Path, metavar="FILE", help="also write a Markdown report")
     probe.add_argument("--json", type=Path, metavar="FILE", help="also write a JSON report")
     probe.add_argument("--redact", action="store_true", help="hide account and organization IDs")
+    probe.add_argument(
+        "--staged", metavar="RUN_ID", help="use the canaries that `stage` built, and keep them"
+    )
 
     clean = command("cleanup", _cleanup, "Finish cleaning up after a run that was cut short.")
     clean.add_argument("run_id", nargs="?", help="leave out to list unfinished runs")
@@ -105,12 +113,41 @@ def _plan(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
-def _probe(args: argparse.Namespace) -> int:
+def _say(line: str) -> None:
+    print(line, file=sys.stderr)
+
+
+def _stage(args: argparse.Namespace) -> int:
     config = load_config(args.config, role_arn=args.role)
     scenarios = _pick(args)
     clients = connect(config, need_outside=any(s.needs_outside for s in scenarios))
-    engine = Engine(config, clients, say=lambda line: print(line, file=sys.stderr))
-    run = engine.run(scenarios)
+    engine = Engine(config, clients, say=_say)
+    outcome = engine.stage(scenarios)
+
+    ready = [name for name, reason in outcome.items() if reason is None]
+    print(f"Staged run {engine.run_id}: {len(ready)} of {len(outcome)} scenarios are ready.")
+    for name, reason in outcome.items():
+        if reason:
+            print(f"  will not run: {name}: {reason}")
+    print("No forbidden call was made.\n")
+    print("1. Attach the policy under test, and give it a minute to take effect.")
+    print(f"2. {NAME} probe --staged {engine.run_id}")
+    print(f"3. Detach the policy, then: {NAME} cleanup {engine.run_id}")
+    return EXIT_OK if ready else EXIT_NOT_PROVEN
+
+
+def _probe(args: argparse.Namespace) -> int:
+    config = load_config(args.config, role_arn=args.role)
+    scenarios = _pick(args)
+    if args.staged and not (Path(STATE_DIR) / f"{Path(args.staged).name}.json").exists():
+        print(f"No staged run called {args.staged}.", file=sys.stderr)
+        return EXIT_REFUSED
+    clients = connect(config, need_outside=any(s.needs_outside for s in scenarios))
+    if args.staged:
+        run = Engine(config, clients, run_id=args.staged, say=_say).run_staged(scenarios)
+        _say(f"The canaries are still there. Detach the policy, then: cleanup {args.staged}")
+    else:
+        run = Engine(config, clients, say=_say).run(scenarios)
 
     hide = report.redact if args.redact else str
     print(hide(report.text(run)), end="")
