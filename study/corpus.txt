@@ -1,0 +1,21 @@
+# The corpus: one public repository per line, pinned to the commit that was read.
+# Listed in https://github.com/infralicious/awesome-service-control-policies on 2026-12-30,
+# plus collections found by web search the same day. Tools that only lint or
+# generate policies are left out, as is one listed repository that no longer exists.
+https://github.com/Appsilon/terraform-aws-ou-scp 2791bedafab065496b1511df1b5c0f89b1fb6a04 2022-10-06
+https://github.com/Forrict/aws-scp-baseline 4ef6fa6771e58c237582cac55b39b926449cdc10 2026-11-23
+https://github.com/aws-samples/aws-scps-with-terraform 9b5114bc4b0ab29e567ceb597d4a3022977e6d16 2026-11-05
+https://github.com/aws-samples/data-perimeter-policy-examples 457645a0a37e23bb9204f045de952304bfef7857 2026-12-30
+https://github.com/aws-samples/resource-control-policy-examples 816653f5c7eec4f1a70fa8c9fbe4d9be5d6163a1 2026-12-23
+https://github.com/aws-samples/service-control-policy-examples fa87634990e6c4f8af744e7041520a8ee582011d 2026-11-30
+https://github.com/aws-solutions/innovation-sandbox-on-aws 4dc57ec7974618e25d435cf48e4d0e761cee3e43 2026-12-18
+https://github.com/cloudposse/terraform-aws-service-control-policies 26d4cc0b9904d5ec23c4809ca1a406f70d8b5553 2026-07-30
+https://github.com/infrahouse/terraform-aws-org-governance ff264d5e3a01b5dfcb2c51d98cf11c7c722bb3f8 2026-12-21
+https://github.com/latacora/latacora-service-control-policies c9e1616cae558c77cdfe53c435150bdcf299209c 2026-05-13
+https://github.com/mijndert/aws-scp-catalog 3e4a362ae49daa116d33e4c00e81c5265c7614d5 2026-06-30
+https://github.com/nicoleepaixao/aws-scp-advanced-library 25dd87a48a6413c19abd0656c8b4a65d3abeb1a2 2026-12-30
+https://github.com/primeharbor/aws-service-control-policies 80bb73f3c9ca2c7455bd1b36f315b51b208ae0d6 2025-01-13
+https://github.com/security-man/aws-control-policies 8fd7e463df7fb98969f15cda8d7d2d940752472c 2025-06-17
+https://github.com/timurgaleev/terraform-aws-organization-scp 0095ff683204166440f15073207bacdbc299846b 2023-06-26
+https://github.com/trussworks/terraform-aws-ou-scp e31e5711333c73cb7902c7cf7d94511b171f2e1c 2025-09-06
+https://github.com/welldone-cloud/aws-scps-for-sandbox-and-training-accounts b834e92d01640f9016d0c8f5ae0daacd22e36140 2026-12-13

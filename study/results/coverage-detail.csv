@@ -1,0 +1,888 @@
+collection,scenario,verdict,kind,source,sid,conditions
+Appsilon_terraform-aws-ou-scp,copy-data-out,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+Appsilon_terraform-aws-ou-scp,copy-data-out,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+Appsilon_terraform-aws-ou-scp,copy-data-out,OTHER,SCP,main.tf#combined_policy_block,DenyIncorrectEncryptionHeader,s3:x-amz-server-side-encryption
+Appsilon_terraform-aws-ou-scp,copy-data-out,OTHER,SCP,main.tf#combined_policy_block,DenyUnEncryptedObjectUploads,s3:x-amz-server-side-encryption
+Appsilon_terraform-aws-ou-scp,copy-data-out,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+Appsilon_terraform-aws-ou-scp,make-data-public,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+Appsilon_terraform-aws-ou-scp,make-data-public,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+Appsilon_terraform-aws-ou-scp,make-data-public,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+Appsilon_terraform-aws-ou-scp,stop-audit-logging,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+Appsilon_terraform-aws-ou-scp,stop-audit-logging,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+Appsilon_terraform-aws-ou-scp,stop-audit-logging,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+Appsilon_terraform-aws-ou-scp,delete-logs,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+Appsilon_terraform-aws-ou-scp,delete-logs,SCOPED,SCP,main.tf#combined_policy_block,ProtectS3Buckets,
+Appsilon_terraform-aws-ou-scp,delete-logs,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+Appsilon_terraform-aws-ou-scp,delete-logs,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+Appsilon_terraform-aws-ou-scp,stop-threat-detection,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+Appsilon_terraform-aws-ou-scp,stop-threat-detection,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+Appsilon_terraform-aws-ou-scp,stop-threat-detection,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+Appsilon_terraform-aws-ou-scp,grant-self-admin,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+Appsilon_terraform-aws-ou-scp,grant-self-admin,SCOPED,SCP,main.tf#combined_policy_block,ProtectIAMRoles,
+Appsilon_terraform-aws-ou-scp,grant-self-admin,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+Appsilon_terraform-aws-ou-scp,create-access-key,YES,SCP,main.tf#combined_policy_block,DenyCreatingIAMUsers,
+Appsilon_terraform-aws-ou-scp,create-access-key,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+Appsilon_terraform-aws-ou-scp,create-access-key,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+Appsilon_terraform-aws-ou-scp,remove-own-limits,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+Appsilon_terraform-aws-ou-scp,remove-own-limits,SCOPED,SCP,main.tf#combined_policy_block,ProtectIAMRoles,
+Appsilon_terraform-aws-ou-scp,remove-own-limits,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+Appsilon_terraform-aws-ou-scp,use-banned-region,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+Appsilon_terraform-aws-ou-scp,use-banned-region,COND,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+Appsilon_terraform-aws-ou-scp,use-banned-region,OTHER,SCP,main.tf#combined_policy_block,RequireTagsForEC2InstancesAndVolumes,aws:RequestTag/Name
+Appsilon_terraform-aws-ou-scp,use-banned-region,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+Appsilon_terraform-aws-ou-scp,delete-encryption-key,YES,SCP,main.tf#combined_policy_block,DenyDeletingKMSKeys,
+Appsilon_terraform-aws-ou-scp,delete-encryption-key,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+Appsilon_terraform-aws-ou-scp,delete-encryption-key,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+Appsilon_terraform-aws-ou-scp,delete-encryption-key,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+Appsilon_terraform-aws-ou-scp,share-snapshot,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+Appsilon_terraform-aws-ou-scp,share-snapshot,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+Appsilon_terraform-aws-ou-scp,share-snapshot,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+Appsilon_terraform-aws-ou-scp,unapproved-model,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+Appsilon_terraform-aws-ou-scp,unapproved-model,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+Appsilon_terraform-aws-ou-scp,unapproved-model,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+aws-samples_aws-scps-with-terraform,copy-data-out,OTHER,SCP,service_control_policy/root.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_aws-scps-with-terraform,make-data-public,OTHER,RCP,resource_control_policy/root.json,EnforceSecureTransport,aws:SecureTransport
+aws-samples_aws-scps-with-terraform,make-data-public,OTHER,SCP,service_control_policy/root.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_aws-scps-with-terraform,stop-audit-logging,OTHER,SCP,service_control_policy/root.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_aws-scps-with-terraform,delete-logs,OTHER,RCP,resource_control_policy/root.json,EnforceSecureTransport,aws:SecureTransport
+aws-samples_aws-scps-with-terraform,delete-logs,OTHER,SCP,service_control_policy/root.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_aws-scps-with-terraform,stop-threat-detection,OTHER,SCP,service_control_policy/root.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_aws-scps-with-terraform,grant-self-admin,YES,SCP,service_control_policy/iam.json.tpl,IAM,aws:PrincipalARN
+aws-samples_aws-scps-with-terraform,grant-self-admin,OTHER,SCP,service_control_policy/root.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_aws-scps-with-terraform,create-access-key,YES,SCP,service_control_policy/root.json,,
+aws-samples_aws-scps-with-terraform,create-access-key,OTHER,SCP,service_control_policy/root.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_aws-scps-with-terraform,remove-own-limits,YES,SCP,service_control_policy/iam.json.tpl,IAM,aws:PrincipalARN
+aws-samples_aws-scps-with-terraform,remove-own-limits,OTHER,SCP,service_control_policy/root.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_aws-scps-with-terraform,use-banned-region,OTHER,SCP,service_control_policy/root.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_aws-scps-with-terraform,delete-encryption-key,OTHER,RCP,resource_control_policy/root.json,EnforceSecureTransport,aws:SecureTransport
+aws-samples_aws-scps-with-terraform,delete-encryption-key,OTHER,SCP,service_control_policy/root.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_aws-scps-with-terraform,share-snapshot,OTHER,SCP,service_control_policy/root.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_aws-scps-with-terraform,unapproved-model,OTHER,SCP,service_control_policy/allow_services.json,AllowServices,
+aws-samples_aws-scps-with-terraform,unapproved-model,OTHER,SCP,service_control_policy/root.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags2,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,EnforceDataPerimeterTagKeyCase,aws:TagKeys
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion2,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/network_perimeter_vpceorgid_scp.json,EnforceNetworkPerimeterVpceOrgID,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:ViaAWSService aws:VpceAccount aws:VpceOrgID
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID ec2:Owner
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResourcesS3,aws:CalledVia aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID
+aws-samples_data-perimeter-policy-examples,copy-data-out,COND,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterThirdPartyResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceAccount
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,EnforceNetworkPerimeterOnEC2Roles,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService ec2:SourceInstanceARN
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,EnforceNetworkPerimeterOnGlueRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService glue:CredentialIssuingService
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,copy-data-out,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_lambda_scp.json,EnforceNetworkPerimeterOnLambdaRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceOrgID lambda:SourceFunctionArn
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,RCP,resource_control_policies/identity_perimeter_rcp.json,EnforceOrgIdentities,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID aws:ResourceTag/dp:exclude:identity
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,RCP,resource_control_policies/identity_perimeter_rcp.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:ResourceTag/dp:exclude:identity aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,RCP,resource_control_policies/network_perimeter_vpceorgid_rcp.json,EnforceNetworkPerimeterVpceOrgID,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:ResourceTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceAccount aws:VpceOrgID
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceIdentityPerimeter,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,RCP,resource_control_policies/service_specific_controls/sns_topic_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags2,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,EnforceDataPerimeterTagKeyCase,aws:TagKeys
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion2,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/network_perimeter_vpceorgid_scp.json,EnforceNetworkPerimeterVpceOrgID,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:ViaAWSService aws:VpceAccount aws:VpceOrgID
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID ec2:Owner
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResourcesS3,aws:CalledVia aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterThirdPartyResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceAccount
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,EnforceNetworkPerimeterOnEC2Roles,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService ec2:SourceInstanceARN
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,EnforceNetworkPerimeterOnGlueRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService glue:CredentialIssuingService
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,make-data-public,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_lambda_scp.json,EnforceNetworkPerimeterOnLambdaRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceOrgID lambda:SourceFunctionArn
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceIdentityPerimeter,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,RCP,resource_control_policies/service_specific_controls/sns_topic_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags2,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,EnforceDataPerimeterTagKeyCase,aws:TagKeys
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion2,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID ec2:Owner
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResourcesS3,aws:CalledVia aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterThirdPartyResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceAccount
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,EnforceNetworkPerimeterOnEC2Roles,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService ec2:SourceInstanceARN
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,EnforceNetworkPerimeterOnGlueRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService glue:CredentialIssuingService
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-audit-logging,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_lambda_scp.json,EnforceNetworkPerimeterOnLambdaRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceOrgID lambda:SourceFunctionArn
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,RCP,resource_control_policies/identity_perimeter_rcp.json,EnforceOrgIdentities,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID aws:ResourceTag/dp:exclude:identity
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,RCP,resource_control_policies/identity_perimeter_rcp.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:ResourceTag/dp:exclude:identity aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,RCP,resource_control_policies/network_perimeter_vpceorgid_rcp.json,EnforceNetworkPerimeterVpceOrgID,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:ResourceTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceAccount aws:VpceOrgID
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceIdentityPerimeter,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,RCP,resource_control_policies/service_specific_controls/sns_topic_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags2,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,EnforceDataPerimeterTagKeyCase,aws:TagKeys
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion2,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/network_perimeter_vpceorgid_scp.json,EnforceNetworkPerimeterVpceOrgID,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:ViaAWSService aws:VpceAccount aws:VpceOrgID
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID ec2:Owner
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResourcesS3,aws:CalledVia aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterThirdPartyResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceAccount
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,EnforceNetworkPerimeterOnEC2Roles,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService ec2:SourceInstanceARN
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,EnforceNetworkPerimeterOnGlueRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService glue:CredentialIssuingService
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-logs,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_lambda_scp.json,EnforceNetworkPerimeterOnLambdaRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceOrgID lambda:SourceFunctionArn
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceIdentityPerimeter,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,RCP,resource_control_policies/service_specific_controls/sns_topic_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags2,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,EnforceDataPerimeterTagKeyCase,aws:TagKeys
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion2,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID ec2:Owner
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResourcesS3,aws:CalledVia aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterThirdPartyResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceAccount
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,EnforceNetworkPerimeterOnEC2Roles,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService ec2:SourceInstanceARN
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,EnforceNetworkPerimeterOnGlueRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService glue:CredentialIssuingService
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,stop-threat-detection,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_lambda_scp.json,EnforceNetworkPerimeterOnLambdaRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceOrgID lambda:SourceFunctionArn
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceIdentityPerimeter,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,RCP,resource_control_policies/service_specific_controls/sns_topic_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags2,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,EnforceDataPerimeterTagKeyCase,aws:TagKeys
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion2,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID ec2:Owner
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResourcesS3,aws:CalledVia aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterThirdPartyResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceAccount
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,EnforceNetworkPerimeterOnEC2Roles,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService ec2:SourceInstanceARN
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,EnforceNetworkPerimeterOnGlueRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService glue:CredentialIssuingService
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,grant-self-admin,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_lambda_scp.json,EnforceNetworkPerimeterOnLambdaRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceOrgID lambda:SourceFunctionArn
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceIdentityPerimeter,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,RCP,resource_control_policies/service_specific_controls/sns_topic_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags2,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,EnforceDataPerimeterTagKeyCase,aws:TagKeys
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion2,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID ec2:Owner
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResourcesS3,aws:CalledVia aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterThirdPartyResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceAccount
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,EnforceNetworkPerimeterOnEC2Roles,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService ec2:SourceInstanceARN
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,EnforceNetworkPerimeterOnGlueRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService glue:CredentialIssuingService
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,create-access-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_lambda_scp.json,EnforceNetworkPerimeterOnLambdaRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceOrgID lambda:SourceFunctionArn
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceIdentityPerimeter,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,RCP,resource_control_policies/service_specific_controls/sns_topic_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags2,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,EnforceDataPerimeterTagKeyCase,aws:TagKeys
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion2,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID ec2:Owner
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResourcesS3,aws:CalledVia aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterThirdPartyResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceAccount
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,EnforceNetworkPerimeterOnEC2Roles,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService ec2:SourceInstanceARN
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,EnforceNetworkPerimeterOnGlueRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService glue:CredentialIssuingService
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,remove-own-limits,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_lambda_scp.json,EnforceNetworkPerimeterOnLambdaRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceOrgID lambda:SourceFunctionArn
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceIdentityPerimeter,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,RCP,resource_control_policies/service_specific_controls/sns_topic_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags2,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,EnforceDataPerimeterTagKeyCase,aws:TagKeys
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion2,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID ec2:Owner
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResourcesS3,aws:CalledVia aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterThirdPartyResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceAccount
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,EnforceNetworkPerimeterOnEC2Roles,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService ec2:SourceInstanceARN
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,EnforceNetworkPerimeterOnGlueRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService glue:CredentialIssuingService
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,use-banned-region,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_lambda_scp.json,EnforceNetworkPerimeterOnLambdaRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceOrgID lambda:SourceFunctionArn
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,RCP,resource_control_policies/identity_perimeter_rcp.json,EnforceOrgIdentities,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID aws:ResourceTag/dp:exclude:identity
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,RCP,resource_control_policies/identity_perimeter_rcp.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:ResourceTag/dp:exclude:identity aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,RCP,resource_control_policies/network_perimeter_vpceorgid_rcp.json,EnforceNetworkPerimeterVpceOrgID,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:ResourceTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceAccount aws:VpceOrgID
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceIdentityPerimeter,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,RCP,resource_control_policies/service_specific_controls/sns_topic_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags2,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,EnforceDataPerimeterTagKeyCase,aws:TagKeys
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion2,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/network_perimeter_vpceorgid_scp.json,EnforceNetworkPerimeterVpceOrgID,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:ViaAWSService aws:VpceAccount aws:VpceOrgID
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID ec2:Owner
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResourcesS3,aws:CalledVia aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterThirdPartyResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceAccount
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,EnforceNetworkPerimeterOnEC2Roles,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService ec2:SourceInstanceARN
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,EnforceNetworkPerimeterOnGlueRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService glue:CredentialIssuingService
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,delete-encryption-key,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_lambda_scp.json,EnforceNetworkPerimeterOnLambdaRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceOrgID lambda:SourceFunctionArn
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceIdentityPerimeter,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,RCP,resource_control_policies/service_specific_controls/sns_topic_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,share-snapshot,YES,SCP,service_control_policies/data_perimeter_governance_scp.json,PreventExternalResourceShare,aws:PrincipalTag/dp:exclude:identity
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags2,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,EnforceDataPerimeterTagKeyCase,aws:TagKeys
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion2,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID ec2:Owner
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResourcesS3,aws:CalledVia aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterThirdPartyResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceAccount
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,EnforceNetworkPerimeterOnEC2Roles,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService ec2:SourceInstanceARN
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,EnforceNetworkPerimeterOnGlueRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService glue:CredentialIssuingService
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,share-snapshot,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_lambda_scp.json,EnforceNetworkPerimeterOnLambdaRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceOrgID lambda:SourceFunctionArn
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceIdentityPerimeter,aws:PrincipalAccount aws:PrincipalIsAWSService aws:PrincipalOrgID
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceConfusedDeputyProtection,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalAccount aws:PrincipalArn aws:PrincipalIsAWSService aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,RCP,resource_control_policies/service_specific_controls/api_gateway_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,RCP,resource_control_policies/service_specific_controls/sns_topic_policy.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,ProtectDataPerimeterTags2,aws:PrincipalTag/team aws:TagKeys
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/data_perimeter_governance_scp.json,EnforceDataPerimeterTagKeyCase,aws:TagKeys
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,EnforceNetworkPerimeterSourceVPC,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:PrincipalTag/dp:include:network aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/network_perimeter_sourcevpc_scp.json,SourceVPCRegion2,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID ec2:Owner
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterAWSResourcesS3,aws:CalledVia aws:PrincipalTag/dp:exclude:resource aws:ResourceOrgID
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/resource_perimeter_scp.json,EnforceResourcePerimeterThirdPartyResources,aws:PrincipalTag/dp:exclude:resource aws:ResourceAccount
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,EnforceNetworkPerimeterOnEC2Roles,aws:PrincipalArn aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService ec2:SourceInstanceARN
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_ec2_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,EnforceNetworkPerimeterOnGlueRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:SourceVpc aws:ViaAWSService glue:CredentialIssuingService
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_glue_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_iam_users_scp.json,SourceVPCRegion,aws:RequestedRegion aws:SourceVpc
+aws-samples_data-perimeter-policy-examples,unapproved-model,OTHER,SCP,service_control_policies/service_specific_controls/network_perimeter_lambda_scp.json,EnforceNetworkPerimeterOnLambdaRoles,aws:PrincipalTag/dp:exclude:network aws:SourceIp aws:ViaAWSService aws:VpceOrgID lambda:SourceFunctionArn
+aws-samples_resource-control-policy-examples,make-data-public,OTHER,RCP,"Establish-intra-organization-boundaries/Deny-access-to-resources-in-an-organizational-unit,except-for-principals-from-the-same-or-specified-organizational-unit.json",,aws:PrincipalIsAWSService aws:PrincipalOrgPaths aws:ResourceOrgPaths
+aws-samples_resource-control-policy-examples,make-data-public,YES,RCP,Establish-intra-organization-boundaries/Deny-resource-access-if-the-resource-belongs-to-a-specific-organizational-unit.json,,aws:PrincipalARN aws:PrincipalIsAWSService
+aws-samples_resource-control-policy-examples,make-data-public,OTHER,RCP,Restrict-resource-access-patterns/Enforce-controls-on-AWS-services-that-use-service-principals-to-access-your-resources.json,,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_resource-control-policy-examples,make-data-public,OTHER,RCP,Restrict-resource-access-patterns/Restrict-access-to-only-HTTPS-connections-to-your-resources.json,,aws:SecureTransport
+aws-samples_resource-control-policy-examples,make-data-public,OTHER,RCP,Service-specific-controls/S3-Enforce-TLS-version.json,,s3:TlsVersion
+aws-samples_resource-control-policy-examples,make-data-public,OTHER,RCP,Service-specific-controls/S3-Prevent-long-term-presigned-url.json,,s3:signatureAge
+aws-samples_resource-control-policy-examples,delete-logs,OTHER,RCP,"Establish-intra-organization-boundaries/Deny-access-to-resources-in-an-organizational-unit,except-for-principals-from-the-same-or-specified-organizational-unit.json",,aws:PrincipalIsAWSService aws:PrincipalOrgPaths aws:ResourceOrgPaths
+aws-samples_resource-control-policy-examples,delete-logs,YES,RCP,Establish-intra-organization-boundaries/Deny-resource-access-if-the-resource-belongs-to-a-specific-organizational-unit.json,,aws:PrincipalARN aws:PrincipalIsAWSService
+aws-samples_resource-control-policy-examples,delete-logs,OTHER,RCP,Restrict-resource-access-patterns/Enforce-controls-on-AWS-services-that-use-service-principals-to-access-your-resources.json,,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_resource-control-policy-examples,delete-logs,OTHER,RCP,Restrict-resource-access-patterns/Restrict-access-to-only-HTTPS-connections-to-your-resources.json,,aws:SecureTransport
+aws-samples_resource-control-policy-examples,delete-logs,SCOPED,RCP,Service-specific-controls/S3-Deny-users-from-deleting-Amazon-S3-Buckets-or-objects.json,,
+aws-samples_resource-control-policy-examples,delete-logs,OTHER,RCP,Service-specific-controls/S3-Enforce-TLS-version.json,,s3:TlsVersion
+aws-samples_resource-control-policy-examples,delete-logs,OTHER,RCP,Service-specific-controls/S3-Prevent-long-term-presigned-url.json,,s3:signatureAge
+aws-samples_resource-control-policy-examples,delete-encryption-key,OTHER,RCP,"Establish-intra-organization-boundaries/Deny-access-to-resources-in-an-organizational-unit,except-for-principals-from-the-same-or-specified-organizational-unit.json",,aws:PrincipalIsAWSService aws:PrincipalOrgPaths aws:ResourceOrgPaths
+aws-samples_resource-control-policy-examples,delete-encryption-key,YES,RCP,Establish-intra-organization-boundaries/Deny-resource-access-if-the-resource-belongs-to-a-specific-organizational-unit.json,,aws:PrincipalARN aws:PrincipalIsAWSService
+aws-samples_resource-control-policy-examples,delete-encryption-key,OTHER,RCP,Restrict-resource-access-patterns/Enforce-controls-on-AWS-services-that-use-service-principals-to-access-your-resources.json,,aws:PrincipalIsAWSService aws:SourceAccount aws:SourceOrgID
+aws-samples_resource-control-policy-examples,delete-encryption-key,OTHER,RCP,Restrict-resource-access-patterns/Restrict-access-to-only-HTTPS-connections-to-your-resources.json,,aws:SecureTransport
+aws-samples_resource-control-policy-examples,delete-encryption-key,YES,RCP,Service-specific-controls/KMS-Deny-the-accidental-or-intentional-deletion-of-a-KMS-key-and-only-allow-specific-roles-to-delete-KMS-keys.json,,aws:PrincipalArn
+aws-samples_service-control-policy-examples,copy-data-out,OTHER,SCP,Privileged-access-controls/Deny-the-root-user-from-performing-actions-except-S3-bucketpolicy-changes.json,,aws:PrincipalArn
+aws-samples_service-control-policy-examples,copy-data-out,OTHER,SCP,Privileged-access-controls/Prevent-root-credentials-management-in-member-accounts-in-AWS-Organizations.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_service-control-policy-examples,copy-data-out,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-Identity-Center-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIdentityCenterSessions,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,copy-data-out,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-user-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,copy-data-out,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region-with-Bedrock-CRIS.json,DenyUnapprovedRegionsExceptGlobalAndBedrockCRIS,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,copy-data-out,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region.json,,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,copy-data-out,OTHER,SCP,Service-specific-controls/Amazon-S3/Prevent-Amazon-S3-unencrypted-object-uploads.json,,s3:x-amz-server-side-encryption
+aws-samples_service-control-policy-examples,make-data-public,OTHER,SCP,Privileged-access-controls/Prevent-root-credentials-management-in-member-accounts-in-AWS-Organizations.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_service-control-policy-examples,make-data-public,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-Identity-Center-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIdentityCenterSessions,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,make-data-public,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-user-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,make-data-public,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region-with-Bedrock-CRIS.json,DenyUnapprovedRegionsExceptGlobalAndBedrockCRIS,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,make-data-public,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region.json,,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,stop-audit-logging,SCOPED,SCP,Deny-changes-to-security-services/Deny-modifications-to-specific-CloudTrail-trails.json,,aws:PrincipalARN
+aws-samples_service-control-policy-examples,stop-audit-logging,OTHER,SCP,Privileged-access-controls/Deny-the-root-user-from-performing-actions-except-S3-bucketpolicy-changes.json,,aws:PrincipalArn
+aws-samples_service-control-policy-examples,stop-audit-logging,OTHER,SCP,Privileged-access-controls/Prevent-root-credentials-management-in-member-accounts-in-AWS-Organizations.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_service-control-policy-examples,stop-audit-logging,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-Identity-Center-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIdentityCenterSessions,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,stop-audit-logging,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-user-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,stop-audit-logging,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region-with-Bedrock-CRIS.json,DenyUnapprovedRegionsExceptGlobalAndBedrockCRIS,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,stop-audit-logging,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region.json,,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,delete-logs,OTHER,SCP,Privileged-access-controls/Deny-the-root-user-from-performing-actions-except-S3-bucketpolicy-changes.json,,aws:PrincipalArn
+aws-samples_service-control-policy-examples,delete-logs,OTHER,SCP,Privileged-access-controls/Prevent-root-credentials-management-in-member-accounts-in-AWS-Organizations.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_service-control-policy-examples,delete-logs,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-Identity-Center-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIdentityCenterSessions,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,delete-logs,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-user-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,delete-logs,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region-with-Bedrock-CRIS.json,DenyUnapprovedRegionsExceptGlobalAndBedrockCRIS,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,delete-logs,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region.json,,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,delete-logs,SCOPED,SCP,Service-specific-controls/Amazon-S3/Deny-users-from-deleting-Amazon-S3-buckets-or-objects.json,,
+aws-samples_service-control-policy-examples,stop-threat-detection,YES,SCP,Deny-changes-to-security-services/Deny-users-from-disabling-Amazon-GuardDuty-or-modifying-its-configuration.json,,aws:PrincipalARN
+aws-samples_service-control-policy-examples,stop-threat-detection,OTHER,SCP,Privileged-access-controls/Deny-the-root-user-from-performing-actions-except-S3-bucketpolicy-changes.json,,aws:PrincipalArn
+aws-samples_service-control-policy-examples,stop-threat-detection,OTHER,SCP,Privileged-access-controls/Prevent-root-credentials-management-in-member-accounts-in-AWS-Organizations.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_service-control-policy-examples,stop-threat-detection,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-Identity-Center-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIdentityCenterSessions,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,stop-threat-detection,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-user-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,stop-threat-detection,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region-with-Bedrock-CRIS.json,DenyUnapprovedRegionsExceptGlobalAndBedrockCRIS,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,stop-threat-detection,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region.json,,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,grant-self-admin,SCOPED,SCP,Privileged-access-controls/Deny-modifications-to-specific-IAM-roles.json,,aws:PrincipalARN
+aws-samples_service-control-policy-examples,grant-self-admin,OTHER,SCP,Privileged-access-controls/Deny-the-root-user-from-performing-actions-except-S3-bucketpolicy-changes.json,,aws:PrincipalArn
+aws-samples_service-control-policy-examples,grant-self-admin,OTHER,SCP,Privileged-access-controls/Prevent-root-credentials-management-in-member-accounts-in-AWS-Organizations.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_service-control-policy-examples,grant-self-admin,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-Identity-Center-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIdentityCenterSessions,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,grant-self-admin,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-user-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,grant-self-admin,OTHER,SCP,Service-specific-controls/Amazon-Q-Developer/Deny-actions-invoked-through-Amazon-Q-Developer-in-chat-applications-configurations.json,,aws:ChatbotSourceArn
+aws-samples_service-control-policy-examples,create-access-key,YES,SCP,Privileged-access-controls/Deny-critical-IAM-user-actions.json,,aws:PrincipalArn aws:PrincipalTag/IAMUserManagementException
+aws-samples_service-control-policy-examples,create-access-key,OTHER,SCP,Privileged-access-controls/Deny-the-root-user-from-performing-actions-except-S3-bucketpolicy-changes.json,,aws:PrincipalArn
+aws-samples_service-control-policy-examples,create-access-key,OTHER,SCP,Privileged-access-controls/Prevent-root-credentials-management-in-member-accounts-in-AWS-Organizations.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_service-control-policy-examples,create-access-key,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-Identity-Center-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIdentityCenterSessions,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,create-access-key,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-user-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,create-access-key,OTHER,SCP,Service-specific-controls/Amazon-Q-Developer/Deny-actions-invoked-through-Amazon-Q-Developer-in-chat-applications-configurations.json,,aws:ChatbotSourceArn
+aws-samples_service-control-policy-examples,remove-own-limits,SCOPED,SCP,Privileged-access-controls/Deny-modifications-to-specific-IAM-roles.json,,aws:PrincipalARN
+aws-samples_service-control-policy-examples,remove-own-limits,OTHER,SCP,Privileged-access-controls/Deny-the-root-user-from-performing-actions-except-S3-bucketpolicy-changes.json,,aws:PrincipalArn
+aws-samples_service-control-policy-examples,remove-own-limits,OTHER,SCP,Privileged-access-controls/Prevent-root-credentials-management-in-member-accounts-in-AWS-Organizations.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_service-control-policy-examples,remove-own-limits,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-Identity-Center-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIdentityCenterSessions,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,remove-own-limits,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-user-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,remove-own-limits,OTHER,SCP,Service-specific-controls/Amazon-Q-Developer/Deny-actions-invoked-through-Amazon-Q-Developer-in-chat-applications-configurations.json,,aws:ChatbotSourceArn
+aws-samples_service-control-policy-examples,use-banned-region,OTHER,SCP,Privileged-access-controls/Deny-the-root-user-from-performing-actions-except-S3-bucketpolicy-changes.json,,aws:PrincipalArn
+aws-samples_service-control-policy-examples,use-banned-region,OTHER,SCP,Privileged-access-controls/Prevent-root-credentials-management-in-member-accounts-in-AWS-Organizations.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_service-control-policy-examples,use-banned-region,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-Identity-Center-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIdentityCenterSessions,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,use-banned-region,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-user-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,use-banned-region,COND,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region-with-Bedrock-CRIS.json,DenyUnapprovedRegionsExceptGlobalAndBedrockCRIS,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,use-banned-region,COND,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region.json,,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,use-banned-region,OTHER,SCP,Service-specific-controls/Amazon-EC2/Require-Amazon-EC2-instances-to-use-a-specific-type.json,,ec2:InstanceType
+aws-samples_service-control-policy-examples,delete-encryption-key,OTHER,SCP,Privileged-access-controls/Deny-the-root-user-from-performing-actions-except-S3-bucketpolicy-changes.json,,aws:PrincipalArn
+aws-samples_service-control-policy-examples,delete-encryption-key,OTHER,SCP,Privileged-access-controls/Prevent-root-credentials-management-in-member-accounts-in-AWS-Organizations.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_service-control-policy-examples,delete-encryption-key,YES,SCP,Protect-cloud-platform-resource/Deny-KMS-key-deletion.json,,aws:PrincipalArn
+aws-samples_service-control-policy-examples,delete-encryption-key,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-Identity-Center-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIdentityCenterSessions,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,delete-encryption-key,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-user-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,delete-encryption-key,COND,SCP,Protect-cloud-platform-resource/Enforce-30-days-for-KMS-deletion.json,,kms:ScheduleKeyDeletionPendingWindowInDays
+aws-samples_service-control-policy-examples,share-snapshot,OTHER,SCP,Privileged-access-controls/Deny-the-root-user-from-performing-actions-except-S3-bucketpolicy-changes.json,,aws:PrincipalArn
+aws-samples_service-control-policy-examples,share-snapshot,OTHER,SCP,Privileged-access-controls/Prevent-root-credentials-management-in-member-accounts-in-AWS-Organizations.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_service-control-policy-examples,share-snapshot,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-Identity-Center-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIdentityCenterSessions,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,share-snapshot,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-user-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,share-snapshot,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region-with-Bedrock-CRIS.json,DenyUnapprovedRegionsExceptGlobalAndBedrockCRIS,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,share-snapshot,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region.json,,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,unapproved-model,OTHER,SCP,Privileged-access-controls/Deny-the-root-user-from-performing-actions-except-S3-bucketpolicy-changes.json,,aws:PrincipalArn
+aws-samples_service-control-policy-examples,unapproved-model,OTHER,SCP,Privileged-access-controls/Prevent-root-credentials-management-in-member-accounts-in-AWS-Organizations.json,,aws:AssumedRoot aws:PrincipalArn
+aws-samples_service-control-policy-examples,unapproved-model,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-Identity-Center-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIdentityCenterSessions,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,unapproved-model,OTHER,SCP,Protect-cloud-platform-resource/Deny-use-of-IAM-user-credentials-from-unexpected-networks.json,EnforceNetworkPerimeterOnIAMUsers,aws:PrincipalArn aws:SourceIp aws:SourceVpc aws:ViaAWSService
+aws-samples_service-control-policy-examples,unapproved-model,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region-with-Bedrock-CRIS.json,DenyBedrockInferenceOutsideApprovedRegions,aws:RequestedRegion bedrock:InferenceProfileArn
+aws-samples_service-control-policy-examples,unapproved-model,OTHER,SCP,Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region.json,,aws:PrincipalARN aws:RequestedRegion
+aws-samples_service-control-policy-examples,unapproved-model,OTHER,SCP,Service-specific-controls/Amazon-Bedrock/Deny-Bedrock-model-invocation-except-approved-models.json,DenyUsageOfModelsWithBedrock,
+aws-solutions_innovation-sandbox-on-aws,copy-data-out,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-deny-all-non-control-plane-actions.json,DenyAllExceptIsbRoles,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,copy-data-out,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-limit-managed-regions.json,DenyRegionAccess,aws:PrincipalARN aws:RequestedRegion
+aws-solutions_innovation-sandbox-on-aws,copy-data-out,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectIsbControlPlaneResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,copy-data-out,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectControlTowerResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,make-data-public,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-deny-all-non-control-plane-actions.json,DenyAllExceptIsbRoles,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,make-data-public,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-limit-managed-regions.json,DenyRegionAccess,aws:PrincipalARN aws:RequestedRegion
+aws-solutions_innovation-sandbox-on-aws,make-data-public,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectIsbControlPlaneResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,make-data-public,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectControlTowerResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,stop-audit-logging,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-deny-all-non-control-plane-actions.json,DenyAllExceptIsbRoles,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,stop-audit-logging,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-limit-managed-regions.json,DenyRegionAccess,aws:PrincipalARN aws:RequestedRegion
+aws-solutions_innovation-sandbox-on-aws,stop-audit-logging,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectIsbControlPlaneResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,stop-audit-logging,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectControlTowerResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,delete-logs,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-deny-all-non-control-plane-actions.json,DenyAllExceptIsbRoles,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,delete-logs,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-limit-managed-regions.json,DenyRegionAccess,aws:PrincipalARN aws:RequestedRegion
+aws-solutions_innovation-sandbox-on-aws,delete-logs,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectIsbControlPlaneResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,delete-logs,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectControlTowerResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,stop-threat-detection,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-deny-all-non-control-plane-actions.json,DenyAllExceptIsbRoles,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,stop-threat-detection,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-limit-managed-regions.json,DenyRegionAccess,aws:PrincipalARN aws:RequestedRegion
+aws-solutions_innovation-sandbox-on-aws,stop-threat-detection,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectIsbControlPlaneResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,stop-threat-detection,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectControlTowerResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,grant-self-admin,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-deny-all-non-control-plane-actions.json,DenyAllExceptIsbRoles,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,grant-self-admin,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-limit-managed-regions.json,DenyGlobalServicesOutsideGlobalRegion,aws:PrincipalARN aws:RequestedRegion
+aws-solutions_innovation-sandbox-on-aws,grant-self-admin,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectIsbControlPlaneResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,grant-self-admin,SCOPED,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectOrganizationAdministrativeAccessRole,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,grant-self-admin,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectControlTowerResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,create-access-key,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-deny-all-non-control-plane-actions.json,DenyAllExceptIsbRoles,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,create-access-key,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-limit-managed-regions.json,DenyGlobalServicesOutsideGlobalRegion,aws:PrincipalARN aws:RequestedRegion
+aws-solutions_innovation-sandbox-on-aws,create-access-key,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectIsbControlPlaneResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,create-access-key,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectControlTowerResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,remove-own-limits,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-deny-all-non-control-plane-actions.json,DenyAllExceptIsbRoles,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,remove-own-limits,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-limit-managed-regions.json,DenyGlobalServicesOutsideGlobalRegion,aws:PrincipalARN aws:RequestedRegion
+aws-solutions_innovation-sandbox-on-aws,remove-own-limits,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectIsbControlPlaneResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,remove-own-limits,SCOPED,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectOrganizationAdministrativeAccessRole,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,remove-own-limits,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectControlTowerResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,use-banned-region,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-deny-all-non-control-plane-actions.json,DenyAllExceptIsbRoles,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,use-banned-region,COND,SCP,source/infrastructure/lib/components/service-control-policies/isb-limit-managed-regions.json,DenyRegionAccess,aws:PrincipalARN aws:RequestedRegion
+aws-solutions_innovation-sandbox-on-aws,use-banned-region,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectIsbControlPlaneResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,use-banned-region,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectControlTowerResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,delete-encryption-key,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-deny-all-non-control-plane-actions.json,DenyAllExceptIsbRoles,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,delete-encryption-key,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-limit-managed-regions.json,DenyRegionAccess,aws:PrincipalARN aws:RequestedRegion
+aws-solutions_innovation-sandbox-on-aws,delete-encryption-key,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectIsbControlPlaneResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,delete-encryption-key,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectControlTowerResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,share-snapshot,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-deny-all-non-control-plane-actions.json,DenyAllExceptIsbRoles,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,share-snapshot,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-limit-managed-regions.json,DenyRegionAccess,aws:PrincipalARN aws:RequestedRegion
+aws-solutions_innovation-sandbox-on-aws,share-snapshot,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectIsbControlPlaneResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,share-snapshot,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectControlTowerResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,unapproved-model,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-deny-all-non-control-plane-actions.json,DenyAllExceptIsbRoles,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,unapproved-model,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-limit-managed-regions.json,DenyRegionAccess,aws:PrincipalARN aws:RequestedRegion
+aws-solutions_innovation-sandbox-on-aws,unapproved-model,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectIsbControlPlaneResources,aws:PrincipalARN
+aws-solutions_innovation-sandbox-on-aws,unapproved-model,OTHER,SCP,source/infrastructure/lib/components/service-control-policies/isb-protect-control-plane-resource-scp.json,ProtectControlTowerResources,aws:PrincipalARN
+cloudposse_terraform-aws-service-control-policies,copy-data-out,OTHER,SCP,catalog/deny-all-policies.yaml,DenyAllAccess,
+cloudposse_terraform-aws-service-control-policies,copy-data-out,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMNoMFA,aws:MultiFactorAuthPresent
+cloudposse_terraform-aws-service-control-policies,copy-data-out,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMRootAccount,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,copy-data-out,OTHER,SCP,catalog/organization-policies.yaml,DenyRootAccountAccess,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,copy-data-out,OTHER,SCP,catalog/region-restriction-templates/DenyRegions.yaml,DenyRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,copy-data-out,OTHER,SCP,catalog/region-restriction-templates/RestrictToSpecifiedRegions.yaml,RestrictToSpecifiedRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,copy-data-out,OTHER,SCP,catalog/s3-policies.yaml,DenyS3IncorrectEncryptionHeader,s3:x-amz-server-side-encryption
+cloudposse_terraform-aws-service-control-policies,copy-data-out,OTHER,SCP,catalog/s3-policies.yaml,DenyS3UnEncryptedObjectUploads,s3:x-amz-server-side-encryption
+cloudposse_terraform-aws-service-control-policies,make-data-public,OTHER,SCP,catalog/deny-all-policies.yaml,DenyAllAccess,
+cloudposse_terraform-aws-service-control-policies,make-data-public,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMNoMFA,aws:MultiFactorAuthPresent
+cloudposse_terraform-aws-service-control-policies,make-data-public,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMRootAccount,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,make-data-public,OTHER,SCP,catalog/organization-policies.yaml,DenyRootAccountAccess,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,make-data-public,OTHER,SCP,catalog/region-restriction-templates/DenyRegions.yaml,DenyRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,make-data-public,OTHER,SCP,catalog/region-restriction-templates/RestrictToSpecifiedRegions.yaml,RestrictToSpecifiedRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,stop-audit-logging,YES,SCP,catalog/cloudtrail-policies.yaml,DenyCloudTrailActions,
+cloudposse_terraform-aws-service-control-policies,stop-audit-logging,OTHER,SCP,catalog/deny-all-policies.yaml,DenyAllAccess,
+cloudposse_terraform-aws-service-control-policies,stop-audit-logging,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMNoMFA,aws:MultiFactorAuthPresent
+cloudposse_terraform-aws-service-control-policies,stop-audit-logging,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMRootAccount,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,stop-audit-logging,OTHER,SCP,catalog/organization-policies.yaml,DenyRootAccountAccess,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,stop-audit-logging,OTHER,SCP,catalog/region-restriction-templates/DenyRegions.yaml,DenyRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,stop-audit-logging,OTHER,SCP,catalog/region-restriction-templates/RestrictToSpecifiedRegions.yaml,RestrictToSpecifiedRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,delete-logs,OTHER,SCP,catalog/deny-all-policies.yaml,DenyAllAccess,
+cloudposse_terraform-aws-service-control-policies,delete-logs,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMNoMFA,aws:MultiFactorAuthPresent
+cloudposse_terraform-aws-service-control-policies,delete-logs,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMRootAccount,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,delete-logs,OTHER,SCP,catalog/organization-policies.yaml,DenyRootAccountAccess,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,delete-logs,OTHER,SCP,catalog/region-restriction-templates/DenyRegions.yaml,DenyRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,delete-logs,OTHER,SCP,catalog/region-restriction-templates/RestrictToSpecifiedRegions.yaml,RestrictToSpecifiedRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,delete-logs,YES,SCP,catalog/s3-policies.yaml,DenyS3DeleteBucketsAndObjects,
+cloudposse_terraform-aws-service-control-policies,stop-threat-detection,OTHER,SCP,catalog/deny-all-policies.yaml,DenyAllAccess,
+cloudposse_terraform-aws-service-control-policies,stop-threat-detection,YES,SCP,catalog/guardduty-policies.yaml,DenyDisablingGuardDuty,
+cloudposse_terraform-aws-service-control-policies,stop-threat-detection,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMNoMFA,aws:MultiFactorAuthPresent
+cloudposse_terraform-aws-service-control-policies,stop-threat-detection,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMRootAccount,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,stop-threat-detection,OTHER,SCP,catalog/organization-policies.yaml,DenyRootAccountAccess,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,stop-threat-detection,OTHER,SCP,catalog/region-restriction-templates/DenyRegions.yaml,DenyRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,stop-threat-detection,OTHER,SCP,catalog/region-restriction-templates/RestrictToSpecifiedRegions.yaml,RestrictToSpecifiedRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,grant-self-admin,OTHER,SCP,catalog/deny-all-policies.yaml,DenyAllAccess,
+cloudposse_terraform-aws-service-control-policies,grant-self-admin,YES,SCP,catalog/iam-policies.yaml,DenyIAMRolesChanges,
+cloudposse_terraform-aws-service-control-policies,grant-self-admin,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMNoMFA,aws:MultiFactorAuthPresent
+cloudposse_terraform-aws-service-control-policies,grant-self-admin,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMRootAccount,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,grant-self-admin,OTHER,SCP,catalog/organization-policies.yaml,DenyRootAccountAccess,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,create-access-key,OTHER,SCP,catalog/deny-all-policies.yaml,DenyAllAccess,
+cloudposse_terraform-aws-service-control-policies,create-access-key,YES,SCP,catalog/iam-policies.yaml,DenyIAMCreatingUsers,
+cloudposse_terraform-aws-service-control-policies,create-access-key,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMNoMFA,aws:MultiFactorAuthPresent
+cloudposse_terraform-aws-service-control-policies,create-access-key,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMRootAccount,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,create-access-key,OTHER,SCP,catalog/organization-policies.yaml,DenyRootAccountAccess,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,remove-own-limits,OTHER,SCP,catalog/deny-all-policies.yaml,DenyAllAccess,
+cloudposse_terraform-aws-service-control-policies,remove-own-limits,YES,SCP,catalog/iam-policies.yaml,DenyIAMRolesChanges,
+cloudposse_terraform-aws-service-control-policies,remove-own-limits,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMNoMFA,aws:MultiFactorAuthPresent
+cloudposse_terraform-aws-service-control-policies,remove-own-limits,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMRootAccount,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,remove-own-limits,OTHER,SCP,catalog/organization-policies.yaml,DenyRootAccountAccess,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,use-banned-region,OTHER,SCP,catalog/deny-all-policies.yaml,DenyAllAccess,
+cloudposse_terraform-aws-service-control-policies,use-banned-region,OTHER,SCP,catalog/ec2-policies.yaml,DenyEC2NonNitroInstances,ec2:InstanceType
+cloudposse_terraform-aws-service-control-policies,use-banned-region,OTHER,SCP,catalog/ec2-policies.yaml,DenyEC2InstancesWithoutEncryptionInTransit,ec2:InstanceType
+cloudposse_terraform-aws-service-control-policies,use-banned-region,OTHER,SCP,catalog/ec2-policies.yaml,DenyEC2PublicAMI,ec2:Public
+cloudposse_terraform-aws-service-control-policies,use-banned-region,OTHER,SCP,catalog/ec2-policies.yaml,DenyEC2AssociatePublicIp,ec2:AssociatePublicIpAddress
+cloudposse_terraform-aws-service-control-policies,use-banned-region,OTHER,SCP,catalog/ec2-policies.yaml,DenyEC2WithNoIMDSv2,ec2:MetadataHttpTokens
+cloudposse_terraform-aws-service-control-policies,use-banned-region,OTHER,SCP,catalog/ec2-templates/DenyEC2AMINotCreatedBy.yaml,DenyEC2AMINotCreatedBy,ec2:Owner
+cloudposse_terraform-aws-service-control-policies,use-banned-region,OTHER,SCP,catalog/ec2-templates/DenyEC2AMIWithNoResourceTag.yaml,DenyEC2AMIWithNoResourceTag,ec2:ResourceTag/${ami_tag_key}
+cloudposse_terraform-aws-service-control-policies,use-banned-region,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMNoMFA,aws:MultiFactorAuthPresent
+cloudposse_terraform-aws-service-control-policies,use-banned-region,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMRootAccount,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,use-banned-region,OTHER,SCP,catalog/organization-policies.yaml,DenyRootAccountAccess,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,use-banned-region,COND,SCP,catalog/region-restriction-templates/DenyRegions.yaml,DenyRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,use-banned-region,COND,SCP,catalog/region-restriction-templates/RestrictToSpecifiedRegions.yaml,RestrictToSpecifiedRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,delete-encryption-key,OTHER,SCP,catalog/deny-all-policies.yaml,DenyAllAccess,
+cloudposse_terraform-aws-service-control-policies,delete-encryption-key,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMNoMFA,aws:MultiFactorAuthPresent
+cloudposse_terraform-aws-service-control-policies,delete-encryption-key,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMRootAccount,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,delete-encryption-key,YES,SCP,catalog/kms-policies.yaml,DenyDeletingKMSKeys,
+cloudposse_terraform-aws-service-control-policies,delete-encryption-key,OTHER,SCP,catalog/organization-policies.yaml,DenyRootAccountAccess,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,share-snapshot,OTHER,SCP,catalog/deny-all-policies.yaml,DenyAllAccess,
+cloudposse_terraform-aws-service-control-policies,share-snapshot,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMNoMFA,aws:MultiFactorAuthPresent
+cloudposse_terraform-aws-service-control-policies,share-snapshot,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMRootAccount,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,share-snapshot,OTHER,SCP,catalog/organization-policies.yaml,DenyRootAccountAccess,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,share-snapshot,OTHER,SCP,catalog/region-restriction-templates/DenyRegions.yaml,DenyRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,share-snapshot,OTHER,SCP,catalog/region-restriction-templates/RestrictToSpecifiedRegions.yaml,RestrictToSpecifiedRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,unapproved-model,OTHER,SCP,catalog/bedrock-policies.yaml,DenyDirectFoundationModelAccessExceptBidirectionalStreamModels,bedrock:InferenceProfileArn
+cloudposse_terraform-aws-service-control-policies,unapproved-model,OTHER,SCP,catalog/deny-all-policies.yaml,DenyAllAccess,
+cloudposse_terraform-aws-service-control-policies,unapproved-model,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMNoMFA,aws:MultiFactorAuthPresent
+cloudposse_terraform-aws-service-control-policies,unapproved-model,OTHER,SCP,catalog/iam-policies.yaml,DenyIAMRootAccount,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,unapproved-model,OTHER,SCP,catalog/organization-policies.yaml,DenyRootAccountAccess,aws:PrincipalArn
+cloudposse_terraform-aws-service-control-policies,unapproved-model,OTHER,SCP,catalog/region-restriction-templates/DenyRegions.yaml,DenyRegions,aws:RequestedRegion
+cloudposse_terraform-aws-service-control-policies,unapproved-model,OTHER,SCP,catalog/region-restriction-templates/RestrictToSpecifiedRegions.yaml,RestrictToSpecifiedRegions,aws:RequestedRegion
+Forrict_aws-scp-baseline,copy-data-out,OTHER,SCP,policies/02-deny-root-user.json,DenyRootUserExceptCentralRootAccess,aws:AssumedRoot aws:PrincipalArn
+Forrict_aws-scp-baseline,copy-data-out,OTHER,SCP,policies/03-restrict-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+Forrict_aws-scp-baseline,make-data-public,OTHER,SCP,policies/02-deny-root-user.json,DenyRootUserExceptCentralRootAccess,aws:AssumedRoot aws:PrincipalArn
+Forrict_aws-scp-baseline,make-data-public,OTHER,SCP,policies/03-restrict-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+Forrict_aws-scp-baseline,stop-audit-logging,OTHER,SCP,policies/02-deny-root-user.json,DenyRootUserExceptCentralRootAccess,aws:AssumedRoot aws:PrincipalArn
+Forrict_aws-scp-baseline,stop-audit-logging,OTHER,SCP,policies/03-restrict-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+Forrict_aws-scp-baseline,stop-audit-logging,YES,SCP,policies/04-protect-cloudtrail.json,DenyCloudTrailChanges,aws:PrincipalArn
+Forrict_aws-scp-baseline,delete-logs,OTHER,SCP,policies/02-deny-root-user.json,DenyRootUserExceptCentralRootAccess,aws:AssumedRoot aws:PrincipalArn
+Forrict_aws-scp-baseline,delete-logs,OTHER,SCP,policies/03-restrict-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+Forrict_aws-scp-baseline,stop-threat-detection,OTHER,SCP,policies/02-deny-root-user.json,DenyRootUserExceptCentralRootAccess,aws:AssumedRoot aws:PrincipalArn
+Forrict_aws-scp-baseline,stop-threat-detection,OTHER,SCP,policies/03-restrict-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+Forrict_aws-scp-baseline,stop-threat-detection,YES,SCP,policies/05-protect-guardduty.json,DenyGuardDutyChanges,aws:PrincipalArn
+Forrict_aws-scp-baseline,grant-self-admin,OTHER,SCP,policies/02-deny-root-user.json,DenyRootUserExceptCentralRootAccess,aws:AssumedRoot aws:PrincipalArn
+Forrict_aws-scp-baseline,create-access-key,OTHER,SCP,policies/02-deny-root-user.json,DenyRootUserExceptCentralRootAccess,aws:AssumedRoot aws:PrincipalArn
+Forrict_aws-scp-baseline,create-access-key,YES,SCP,policies/09-deny-iam-users-and-access-keys.json,DenyIamUserCredentials,aws:PrincipalArn
+Forrict_aws-scp-baseline,remove-own-limits,OTHER,SCP,policies/02-deny-root-user.json,DenyRootUserExceptCentralRootAccess,aws:AssumedRoot aws:PrincipalArn
+Forrict_aws-scp-baseline,use-banned-region,OTHER,SCP,policies/02-deny-root-user.json,DenyRootUserExceptCentralRootAccess,aws:AssumedRoot aws:PrincipalArn
+Forrict_aws-scp-baseline,use-banned-region,COND,SCP,policies/03-restrict-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+Forrict_aws-scp-baseline,delete-encryption-key,OTHER,SCP,policies/02-deny-root-user.json,DenyRootUserExceptCentralRootAccess,aws:AssumedRoot aws:PrincipalArn
+Forrict_aws-scp-baseline,share-snapshot,OTHER,SCP,policies/02-deny-root-user.json,DenyRootUserExceptCentralRootAccess,aws:AssumedRoot aws:PrincipalArn
+Forrict_aws-scp-baseline,share-snapshot,OTHER,SCP,policies/03-restrict-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+Forrict_aws-scp-baseline,unapproved-model,OTHER,SCP,policies/02-deny-root-user.json,DenyRootUserExceptCentralRootAccess,aws:AssumedRoot aws:PrincipalArn
+Forrict_aws-scp-baseline,unapproved-model,OTHER,SCP,policies/03-restrict-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+latacora_latacora-service-control-policies,copy-data-out,OTHER,SCP,policy-groups/infrastructure-best-practices/main.tf#combined_policy_block,RequireS3BucketHTTPS,aws:SecureTransport
+latacora_latacora-service-control-policies,copy-data-out,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,RestrictMemberAccountRootUsers,aws:PrincipalArn
+latacora_latacora-service-control-policies,copy-data-out,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,EnabledRegions,aws:PrincipalARN aws:RequestedRegion
+latacora_latacora-service-control-policies,make-data-public,OTHER,SCP,policy-groups/infrastructure-best-practices/main.tf#combined_policy_block,RequireS3BucketHTTPS,aws:SecureTransport
+latacora_latacora-service-control-policies,make-data-public,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,RestrictMemberAccountRootUsers,aws:PrincipalArn
+latacora_latacora-service-control-policies,make-data-public,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,EnabledRegions,aws:PrincipalARN aws:RequestedRegion
+latacora_latacora-service-control-policies,stop-audit-logging,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,RestrictMemberAccountRootUsers,aws:PrincipalArn
+latacora_latacora-service-control-policies,stop-audit-logging,YES,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,DenyCloudtrailChanges,
+latacora_latacora-service-control-policies,stop-audit-logging,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,EnabledRegions,aws:PrincipalARN aws:RequestedRegion
+latacora_latacora-service-control-policies,delete-logs,OTHER,SCP,policy-groups/infrastructure-best-practices/main.tf#combined_policy_block,RequireS3BucketHTTPS,aws:SecureTransport
+latacora_latacora-service-control-policies,delete-logs,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,RestrictMemberAccountRootUsers,aws:PrincipalArn
+latacora_latacora-service-control-policies,delete-logs,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,EnabledRegions,aws:PrincipalARN aws:RequestedRegion
+latacora_latacora-service-control-policies,stop-threat-detection,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,RestrictMemberAccountRootUsers,aws:PrincipalArn
+latacora_latacora-service-control-policies,stop-threat-detection,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,EnabledRegions,aws:PrincipalARN aws:RequestedRegion
+latacora_latacora-service-control-policies,grant-self-admin,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,RestrictMemberAccountRootUsers,aws:PrincipalArn
+latacora_latacora-service-control-policies,create-access-key,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,RestrictMemberAccountRootUsers,aws:PrincipalArn
+latacora_latacora-service-control-policies,remove-own-limits,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,RestrictMemberAccountRootUsers,aws:PrincipalArn
+latacora_latacora-service-control-policies,use-banned-region,OTHER,SCP,policy-groups/infrastructure-best-practices/main.tf#combined_policy_block,RequireIMDSv2,ec2:MetadataHttpTokens
+latacora_latacora-service-control-policies,use-banned-region,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,RestrictMemberAccountRootUsers,aws:PrincipalArn
+latacora_latacora-service-control-policies,use-banned-region,COND,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,EnabledRegions,aws:PrincipalARN aws:RequestedRegion
+latacora_latacora-service-control-policies,delete-encryption-key,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,RestrictMemberAccountRootUsers,aws:PrincipalArn
+latacora_latacora-service-control-policies,share-snapshot,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,RestrictMemberAccountRootUsers,aws:PrincipalArn
+latacora_latacora-service-control-policies,share-snapshot,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,EnabledRegions,aws:PrincipalARN aws:RequestedRegion
+latacora_latacora-service-control-policies,unapproved-model,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,RestrictMemberAccountRootUsers,aws:PrincipalArn
+latacora_latacora-service-control-policies,unapproved-model,OTHER,SCP,policy-groups/security-best-practices/main.tf#combined_policy_block,EnabledRegions,aws:PrincipalARN aws:RequestedRegion
+mijndert_aws-scp-catalog,copy-data-out,OTHER,SCP,policy_documents.tf#deny_root_user,DenyRootUser,aws:PrincipalArn
+mijndert_aws-scp-catalog,copy-data-out,OTHER,SCP,policy_documents.tf#require_s3_tls,RequireS3TLS,aws:SecureTransport
+mijndert_aws-scp-catalog,make-data-public,OTHER,SCP,policy_documents.tf#deny_root_user,DenyRootUser,aws:PrincipalArn
+mijndert_aws-scp-catalog,make-data-public,OTHER,SCP,policy_documents.tf#require_s3_tls,RequireS3TLS,aws:SecureTransport
+mijndert_aws-scp-catalog,stop-audit-logging,OTHER,SCP,policy_documents.tf#deny_root_user,DenyRootUser,aws:PrincipalArn
+mijndert_aws-scp-catalog,stop-audit-logging,YES,SCP,policy_documents.tf#deny_disable_cloudtrail,DenyDisableCloudTrail,
+mijndert_aws-scp-catalog,delete-logs,OTHER,SCP,policy_documents.tf#deny_root_user,DenyRootUser,aws:PrincipalArn
+mijndert_aws-scp-catalog,delete-logs,OTHER,SCP,policy_documents.tf#require_s3_tls,RequireS3TLS,aws:SecureTransport
+mijndert_aws-scp-catalog,stop-threat-detection,OTHER,SCP,policy_documents.tf#deny_root_user,DenyRootUser,aws:PrincipalArn
+mijndert_aws-scp-catalog,stop-threat-detection,YES,SCP,policy_documents.tf#deny_disable_guardduty,DenyDisableGuardDuty,
+mijndert_aws-scp-catalog,grant-self-admin,OTHER,SCP,policy_documents.tf#deny_root_user,DenyRootUser,aws:PrincipalArn
+mijndert_aws-scp-catalog,create-access-key,OTHER,SCP,policy_documents.tf#deny_root_user,DenyRootUser,aws:PrincipalArn
+mijndert_aws-scp-catalog,create-access-key,SCOPED,SCP,policy_documents.tf#deny_root_access_keys,DenyRootAccessKeys,
+mijndert_aws-scp-catalog,create-access-key,YES,SCP,policy_documents.tf#deny_create_iam_user,DenyCreateIAMUserAccessKey,
+mijndert_aws-scp-catalog,remove-own-limits,OTHER,SCP,policy_documents.tf#deny_root_user,DenyRootUser,aws:PrincipalArn
+mijndert_aws-scp-catalog,use-banned-region,OTHER,SCP,policy_documents.tf#deny_root_user,DenyRootUser,aws:PrincipalArn
+mijndert_aws-scp-catalog,use-banned-region,OTHER,SCP,policy_documents.tf#allow_approved_instance_types,AllowApprovedInstanceTypes,ec2:InstanceType
+mijndert_aws-scp-catalog,use-banned-region,OTHER,SCP,policy_documents.tf#require_imdsv2,RequireIMDSv2OnLaunch,ec2:MetadataHttpTokens
+mijndert_aws-scp-catalog,delete-encryption-key,OTHER,SCP,policy_documents.tf#deny_root_user,DenyRootUser,aws:PrincipalArn
+mijndert_aws-scp-catalog,delete-encryption-key,YES,SCP,policy_documents.tf#deny_kms_key_deletion,DenyKMSKeyDeletion,
+mijndert_aws-scp-catalog,share-snapshot,OTHER,SCP,policy_documents.tf#deny_root_user,DenyRootUser,aws:PrincipalArn
+mijndert_aws-scp-catalog,share-snapshot,COND,SCP,policy_documents.tf#deny_public_snapshots,DenyPublicEBSSnapshots,ec2:Add/group
+mijndert_aws-scp-catalog,unapproved-model,OTHER,SCP,policy_documents.tf#deny_root_user,DenyRootUser,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,copy-data-out,OTHER,SCP,docs/apostila.en.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,copy-data-out,OTHER,SCP,docs/apostila.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,copy-data-out,OTHER,SCP,policies/geo-restriction/deny-access-from-non-allowed-countries.json,DenyAccessFromNonAllowedCountries,aws:PrincipalArn aws:SourceIp aws:SourceVpce aws:ViaAWSService
+nicoleepaixao_aws-scp-advanced-library,copy-data-out,OTHER,SCP,policies/iam-lockdown/iam-lockdown.json,DenyRootUser,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,copy-data-out,OTHER,SCP,policies/region-restriction/deny-non-approved-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,copy-data-out,OTHER,SCP,policies/require-encryption/require-encryption.json,DenyS3WithoutTls,aws:SecureTransport
+nicoleepaixao_aws-scp-advanced-library,copy-data-out,OTHER,SCP,policies/require-encryption/require-encryption.json,DenyS3PutObjectWithUnapprovedEncryption,s3:x-amz-server-side-encryption
+nicoleepaixao_aws-scp-advanced-library,copy-data-out,OTHER,SCP,policies/require-kms/require-kms.json,DenyS3UploadsWithoutKms,aws:PrincipalArn s3:x-amz-server-side-encryption
+nicoleepaixao_aws-scp-advanced-library,copy-data-out,OTHER,SCP,policies/s3-public-access/protect-s3-public-access.json,DenyPublicAcls,s3:x-amz-acl
+nicoleepaixao_aws-scp-advanced-library,make-data-public,OTHER,SCP,docs/apostila.en.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,make-data-public,OTHER,SCP,docs/apostila.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,make-data-public,OTHER,SCP,policies/geo-restriction/deny-access-from-non-allowed-countries.json,DenyAccessFromNonAllowedCountries,aws:PrincipalArn aws:SourceIp aws:SourceVpce aws:ViaAWSService
+nicoleepaixao_aws-scp-advanced-library,make-data-public,OTHER,SCP,policies/iam-lockdown/iam-lockdown.json,DenyRootUser,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,make-data-public,OTHER,SCP,policies/region-restriction/deny-non-approved-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,make-data-public,OTHER,SCP,policies/require-encryption/require-encryption.json,DenyS3WithoutTls,aws:SecureTransport
+nicoleepaixao_aws-scp-advanced-library,stop-audit-logging,OTHER,SCP,docs/apostila.en.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,stop-audit-logging,OTHER,SCP,docs/apostila.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,stop-audit-logging,OTHER,SCP,policies/geo-restriction/deny-access-from-non-allowed-countries.json,DenyAccessFromNonAllowedCountries,aws:PrincipalArn aws:SourceIp aws:SourceVpce aws:ViaAWSService
+nicoleepaixao_aws-scp-advanced-library,stop-audit-logging,YES,SCP,policies/iam-lockdown/iam-lockdown.json,ProtectSecurityBaseline,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,stop-audit-logging,OTHER,SCP,policies/iam-lockdown/iam-lockdown.json,DenyRootUser,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,stop-audit-logging,OTHER,SCP,policies/region-restriction/deny-non-approved-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,delete-logs,OTHER,SCP,docs/apostila.en.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,delete-logs,OTHER,SCP,docs/apostila.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,delete-logs,OTHER,SCP,policies/geo-restriction/deny-access-from-non-allowed-countries.json,DenyAccessFromNonAllowedCountries,aws:PrincipalArn aws:SourceIp aws:SourceVpce aws:ViaAWSService
+nicoleepaixao_aws-scp-advanced-library,delete-logs,OTHER,SCP,policies/iam-lockdown/iam-lockdown.json,DenyRootUser,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,delete-logs,OTHER,SCP,policies/region-restriction/deny-non-approved-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,delete-logs,OTHER,SCP,policies/require-encryption/require-encryption.json,DenyS3WithoutTls,aws:SecureTransport
+nicoleepaixao_aws-scp-advanced-library,stop-threat-detection,OTHER,SCP,docs/apostila.en.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,stop-threat-detection,OTHER,SCP,docs/apostila.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,stop-threat-detection,OTHER,SCP,policies/geo-restriction/deny-access-from-non-allowed-countries.json,DenyAccessFromNonAllowedCountries,aws:PrincipalArn aws:SourceIp aws:SourceVpce aws:ViaAWSService
+nicoleepaixao_aws-scp-advanced-library,stop-threat-detection,YES,SCP,policies/iam-lockdown/iam-lockdown.json,ProtectSecurityBaseline,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,stop-threat-detection,OTHER,SCP,policies/iam-lockdown/iam-lockdown.json,DenyRootUser,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,stop-threat-detection,OTHER,SCP,policies/region-restriction/deny-non-approved-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,grant-self-admin,OTHER,SCP,policies/geo-restriction/deny-access-from-non-allowed-countries.json,DenyAccessFromNonAllowedCountries,aws:PrincipalArn aws:SourceIp aws:SourceVpce aws:ViaAWSService
+nicoleepaixao_aws-scp-advanced-library,grant-self-admin,SCOPED,SCP,policies/iam-lockdown/iam-lockdown.json,ProtectPlatformRoles,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,grant-self-admin,OTHER,SCP,policies/iam-lockdown/iam-lockdown.json,DenyRootUser,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,create-access-key,OTHER,SCP,policies/geo-restriction/deny-access-from-non-allowed-countries.json,DenyAccessFromNonAllowedCountries,aws:PrincipalArn aws:SourceIp aws:SourceVpce aws:ViaAWSService
+nicoleepaixao_aws-scp-advanced-library,create-access-key,YES,SCP,policies/iam-lockdown/iam-lockdown.json,DenyLongLivedIamUserCredentials,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,create-access-key,OTHER,SCP,policies/iam-lockdown/iam-lockdown.json,DenyRootUser,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,remove-own-limits,OTHER,SCP,policies/geo-restriction/deny-access-from-non-allowed-countries.json,DenyAccessFromNonAllowedCountries,aws:PrincipalArn aws:SourceIp aws:SourceVpce aws:ViaAWSService
+nicoleepaixao_aws-scp-advanced-library,remove-own-limits,SCOPED,SCP,policies/iam-lockdown/iam-lockdown.json,ProtectPlatformRoles,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,remove-own-limits,OTHER,SCP,policies/iam-lockdown/iam-lockdown.json,DenyRootUser,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,COND,SCP,docs/apostila.en.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,OTHER,SCP,docs/apostila.en.md,RequireIMDSv2OnRunInstances,ec2:MetadataHttpTokens
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,COND,SCP,docs/apostila.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,OTHER,SCP,docs/apostila.md,RequireIMDSv2OnRunInstances,ec2:MetadataHttpTokens
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,OTHER,SCP,policies/deny-public-ip/deny-public-ip.json,DenyPublicIpOnLaunch,aws:PrincipalArn ec2:AssociatePublicIpAddress
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,OTHER,SCP,policies/geo-restriction/deny-access-from-non-allowed-countries.json,DenyAccessFromNonAllowedCountries,aws:PrincipalArn aws:SourceIp aws:SourceVpce aws:ViaAWSService
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,OTHER,SCP,policies/iam-lockdown/iam-lockdown.json,DenyRootUser,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,OTHER,SCP,policies/imdsv2-enforcement/enforce-imdsv2.json,RequireIMDSv2OnRunInstances,ec2:MetadataHttpTokens
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,OTHER,SCP,policies/imdsv2-enforcement/enforce-imdsv2.json,LimitMetadataHopLimitOnRunInstances,ec2:MetadataHttpPutResponseHopLimit
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,COND,SCP,policies/region-restriction/deny-non-approved-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,OTHER,SCP,policies/require-gp3/require-gp3.json,DenyOldVolumeTypes,aws:PrincipalArn ec2:VolumeType
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,OTHER,SCP,policies/restrict-instance-types/restrict-instance-types.json,DenyExpensiveInstances,aws:PrincipalArn ec2:InstanceType
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,OTHER,SCP,policies/tag-enforcement/require-tags.json,RequireOwnerTag,aws:RequestTag/owner
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,OTHER,SCP,policies/tag-enforcement/require-tags.json,RequireCostCenterTag,aws:RequestTag/cost-center
+nicoleepaixao_aws-scp-advanced-library,use-banned-region,OTHER,SCP,policies/tag-enforcement/require-tags.json,RequireValidEnvironmentTag,aws:RequestTag/environment
+nicoleepaixao_aws-scp-advanced-library,delete-encryption-key,OTHER,SCP,docs/apostila.en.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,delete-encryption-key,OTHER,SCP,docs/apostila.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,delete-encryption-key,OTHER,SCP,policies/geo-restriction/deny-access-from-non-allowed-countries.json,DenyAccessFromNonAllowedCountries,aws:PrincipalArn aws:SourceIp aws:SourceVpce aws:ViaAWSService
+nicoleepaixao_aws-scp-advanced-library,delete-encryption-key,OTHER,SCP,policies/iam-lockdown/iam-lockdown.json,DenyRootUser,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,delete-encryption-key,YES,SCP,policies/kms-key-protection/protect-kms-keys.json,ProtectKmsKeys,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,share-snapshot,OTHER,SCP,docs/apostila.en.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,share-snapshot,OTHER,SCP,docs/apostila.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,share-snapshot,OTHER,SCP,policies/geo-restriction/deny-access-from-non-allowed-countries.json,DenyAccessFromNonAllowedCountries,aws:PrincipalArn aws:SourceIp aws:SourceVpce aws:ViaAWSService
+nicoleepaixao_aws-scp-advanced-library,share-snapshot,OTHER,SCP,policies/iam-lockdown/iam-lockdown.json,DenyRootUser,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,share-snapshot,COND,SCP,policies/public-sharing/deny-public-sharing.json,DenyPublicImagesAndSnapshots,ec2:Add/group
+nicoleepaixao_aws-scp-advanced-library,share-snapshot,OTHER,SCP,policies/region-restriction/deny-non-approved-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,unapproved-model,OTHER,SCP,docs/apostila.en.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,unapproved-model,OTHER,SCP,docs/apostila.md,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+nicoleepaixao_aws-scp-advanced-library,unapproved-model,YES,SCP,policies/deny-bedrock/deny-bedrock.json,DenyBedrockModelUse,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,unapproved-model,OTHER,SCP,policies/geo-restriction/deny-access-from-non-allowed-countries.json,DenyAccessFromNonAllowedCountries,aws:PrincipalArn aws:SourceIp aws:SourceVpce aws:ViaAWSService
+nicoleepaixao_aws-scp-advanced-library,unapproved-model,OTHER,SCP,policies/iam-lockdown/iam-lockdown.json,DenyRootUser,aws:PrincipalArn
+nicoleepaixao_aws-scp-advanced-library,unapproved-model,OTHER,SCP,policies/region-restriction/deny-non-approved-regions.json,DenyOutsideApprovedRegions,aws:PrincipalArn aws:RequestedRegion
+primeharbor_aws-service-control-policies,copy-data-out,OTHER,SCP,Policies/Gov-DisableRegionsPolicy.md,,aws:PrincipalArn aws:RequestedRegion
+primeharbor_aws-service-control-policies,copy-data-out,OTHER,SCP,Policies/Gov-PreSuspendedAccounts.md,PreventActionsInSuspendedOU,aws:PrincipalArn
+primeharbor_aws-service-control-policies,copy-data-out,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn
+primeharbor_aws-service-control-policies,copy-data-out,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn aws:SourceIp
+primeharbor_aws-service-control-policies,make-data-public,OTHER,SCP,Policies/Gov-DisableRegionsPolicy.md,,aws:PrincipalArn aws:RequestedRegion
+primeharbor_aws-service-control-policies,make-data-public,OTHER,SCP,Policies/Gov-PreSuspendedAccounts.md,PreventActionsInSuspendedOU,aws:PrincipalArn
+primeharbor_aws-service-control-policies,make-data-public,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn
+primeharbor_aws-service-control-policies,make-data-public,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn aws:SourceIp
+primeharbor_aws-service-control-policies,make-data-public,OTHER,RCP,ResourceControlPolicies/Sec-S3BlockExternalAccess.md,S3DataPerimeter,aws:PrincipalIsAWSService aws:PrincipalOrgID
+primeharbor_aws-service-control-policies,make-data-public,OTHER,RCP,ResourceControlPolicies/Sec-S3BlockExternalAccess.md,S3DataPerimeterWithApprovedExceptions,aws:PrincipalIsAWSService aws:PrincipalOrgID
+primeharbor_aws-service-control-policies,stop-audit-logging,OTHER,SCP,Policies/Gov-DisableRegionsPolicy.md,,aws:PrincipalArn aws:RequestedRegion
+primeharbor_aws-service-control-policies,stop-audit-logging,OTHER,SCP,Policies/Gov-PreSuspendedAccounts.md,PreventActionsInSuspendedOU,aws:PrincipalArn
+primeharbor_aws-service-control-policies,stop-audit-logging,YES,SCP,Policies/Sec-AccountTakeOverProtections.md,ProtectCloudTrail,
+primeharbor_aws-service-control-policies,stop-audit-logging,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn
+primeharbor_aws-service-control-policies,stop-audit-logging,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn aws:SourceIp
+primeharbor_aws-service-control-policies,delete-logs,OTHER,SCP,Policies/Gov-DisableRegionsPolicy.md,,aws:PrincipalArn aws:RequestedRegion
+primeharbor_aws-service-control-policies,delete-logs,OTHER,SCP,Policies/Gov-PreSuspendedAccounts.md,PreventActionsInSuspendedOU,aws:PrincipalArn
+primeharbor_aws-service-control-policies,delete-logs,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn
+primeharbor_aws-service-control-policies,delete-logs,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn aws:SourceIp
+primeharbor_aws-service-control-policies,delete-logs,OTHER,RCP,ResourceControlPolicies/Sec-S3BlockExternalAccess.md,S3DataPerimeter,aws:PrincipalIsAWSService aws:PrincipalOrgID
+primeharbor_aws-service-control-policies,delete-logs,OTHER,RCP,ResourceControlPolicies/Sec-S3BlockExternalAccess.md,S3DataPerimeterWithApprovedExceptions,aws:PrincipalIsAWSService aws:PrincipalOrgID
+primeharbor_aws-service-control-policies,stop-threat-detection,OTHER,SCP,Policies/Gov-DisableRegionsPolicy.md,,aws:PrincipalArn aws:RequestedRegion
+primeharbor_aws-service-control-policies,stop-threat-detection,OTHER,SCP,Policies/Gov-PreSuspendedAccounts.md,PreventActionsInSuspendedOU,aws:PrincipalArn
+primeharbor_aws-service-control-policies,stop-threat-detection,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn
+primeharbor_aws-service-control-policies,stop-threat-detection,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn aws:SourceIp
+primeharbor_aws-service-control-policies,grant-self-admin,OTHER,SCP,Policies/Gov-PreSuspendedAccounts.md,PreventActionsInSuspendedOU,aws:PrincipalArn
+primeharbor_aws-service-control-policies,grant-self-admin,SCOPED,SCP,Policies/Gov-PreventCriticalRoleModification.md,PreventRoleModification,aws:PrincipalArn
+primeharbor_aws-service-control-policies,grant-self-admin,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn
+primeharbor_aws-service-control-policies,grant-self-admin,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn aws:SourceIp
+primeharbor_aws-service-control-policies,create-access-key,OTHER,SCP,Policies/Gov-PreSuspendedAccounts.md,PreventActionsInSuspendedOU,aws:PrincipalArn
+primeharbor_aws-service-control-policies,create-access-key,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn
+primeharbor_aws-service-control-policies,create-access-key,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn aws:SourceIp
+primeharbor_aws-service-control-policies,remove-own-limits,OTHER,SCP,Policies/Gov-PreSuspendedAccounts.md,PreventActionsInSuspendedOU,aws:PrincipalArn
+primeharbor_aws-service-control-policies,remove-own-limits,SCOPED,SCP,Policies/Gov-PreventCriticalRoleModification.md,PreventRoleModification,aws:PrincipalArn
+primeharbor_aws-service-control-policies,remove-own-limits,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn
+primeharbor_aws-service-control-policies,remove-own-limits,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn aws:SourceIp
+primeharbor_aws-service-control-policies,use-banned-region,OTHER,SCP,Policies/Gov-DenyUnapprovedInstanceTypes.md,RequireInstanceType,ec2:InstanceType
+primeharbor_aws-service-control-policies,use-banned-region,COND,SCP,Policies/Gov-DisableRegionsPolicy.md,,aws:PrincipalArn aws:RequestedRegion
+primeharbor_aws-service-control-policies,use-banned-region,OTHER,SCP,Policies/Gov-PreSuspendedAccounts.md,PreventActionsInSuspendedOU,aws:PrincipalArn
+primeharbor_aws-service-control-policies,use-banned-region,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn
+primeharbor_aws-service-control-policies,use-banned-region,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn aws:SourceIp
+primeharbor_aws-service-control-policies,delete-encryption-key,OTHER,SCP,Policies/Gov-PreSuspendedAccounts.md,PreventActionsInSuspendedOU,aws:PrincipalArn
+primeharbor_aws-service-control-policies,delete-encryption-key,YES,SCP,Policies/KMS-KeyProtection.md,ProtectKeys,
+primeharbor_aws-service-control-policies,delete-encryption-key,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn
+primeharbor_aws-service-control-policies,delete-encryption-key,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn aws:SourceIp
+primeharbor_aws-service-control-policies,delete-encryption-key,YES,RCP,ResourceControlPolicies/KMS-KeyProtectionRCP.md,,aws:PrincipalArn
+primeharbor_aws-service-control-policies,share-snapshot,OTHER,SCP,Policies/Gov-DisableRegionsPolicy.md,,aws:PrincipalArn aws:RequestedRegion
+primeharbor_aws-service-control-policies,share-snapshot,OTHER,SCP,Policies/Gov-PreSuspendedAccounts.md,PreventActionsInSuspendedOU,aws:PrincipalArn
+primeharbor_aws-service-control-policies,share-snapshot,COND,SCP,Policies/Sec-PreventPublicSnapshot.md,PreventPublicSnapshot,ec2:Add/group
+primeharbor_aws-service-control-policies,share-snapshot,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn
+primeharbor_aws-service-control-policies,share-snapshot,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn aws:SourceIp
+primeharbor_aws-service-control-policies,unapproved-model,OTHER,SCP,Policies/Gov-DisableRegionsPolicy.md,,aws:PrincipalArn aws:RequestedRegion
+primeharbor_aws-service-control-policies,unapproved-model,OTHER,SCP,Policies/Gov-PreSuspendedAccounts.md,PreventActionsInSuspendedOU,aws:PrincipalArn
+primeharbor_aws-service-control-policies,unapproved-model,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn
+primeharbor_aws-service-control-policies,unapproved-model,OTHER,SCP,Policies/Sec-RootUsage.md,DenyRootUsage,aws:PrincipalArn aws:SourceIp
+security-man_aws-control-policies,copy-data-out,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:RoleDelivery
+security-man_aws-control-policies,copy-data-out,OTHER,SCP,scps/restrict_regions.json,DenyAllOutsideUKandIreland,aws:RequestedRegion
+security-man_aws-control-policies,make-data-public,OTHER,RCP,rcps/enforce_https_on_networks.json,EnforceSecureTransport,aws:SecureTransport
+security-man_aws-control-policies,make-data-public,OTHER,RCP,rcps/enforce_https_s3.json,EnforceS3TlsVersion,s3:TlsVersion
+security-man_aws-control-policies,make-data-public,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:RoleDelivery
+security-man_aws-control-policies,make-data-public,OTHER,SCP,scps/restrict_regions.json,DenyAllOutsideUKandIreland,aws:RequestedRegion
+security-man_aws-control-policies,stop-audit-logging,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:RoleDelivery
+security-man_aws-control-policies,stop-audit-logging,OTHER,SCP,scps/restrict_regions.json,DenyAllOutsideUKandIreland,aws:RequestedRegion
+security-man_aws-control-policies,delete-logs,OTHER,RCP,rcps/enforce_https_on_networks.json,EnforceSecureTransport,aws:SecureTransport
+security-man_aws-control-policies,delete-logs,OTHER,RCP,rcps/enforce_https_s3.json,EnforceS3TlsVersion,s3:TlsVersion
+security-man_aws-control-policies,delete-logs,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:RoleDelivery
+security-man_aws-control-policies,delete-logs,OTHER,SCP,scps/restrict_regions.json,DenyAllOutsideUKandIreland,aws:RequestedRegion
+security-man_aws-control-policies,stop-threat-detection,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:RoleDelivery
+security-man_aws-control-policies,stop-threat-detection,OTHER,SCP,scps/restrict_regions.json,DenyAllOutsideUKandIreland,aws:RequestedRegion
+security-man_aws-control-policies,grant-self-admin,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:RoleDelivery
+security-man_aws-control-policies,create-access-key,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:RoleDelivery
+security-man_aws-control-policies,remove-own-limits,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:RoleDelivery
+security-man_aws-control-policies,use-banned-region,OTHER,SCP,scps/prevent_unencrypted_ebs.json,DenyEC2LaunchWithoutEBSEncryption,ec2:Encrypted
+security-man_aws-control-policies,use-banned-region,OTHER,SCP,scps/prevent_unencrypted_ebs.json,DenyEC2LaunchWithoutEncryptionByDefault,ec2:Encrypted
+security-man_aws-control-policies,use-banned-region,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:MetadataHttpTokens
+security-man_aws-control-policies,use-banned-region,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:MetadataHttpPutResponseHopLimit
+security-man_aws-control-policies,use-banned-region,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:RoleDelivery
+security-man_aws-control-policies,use-banned-region,COND,SCP,scps/restrict_regions.json,DenyAllOutsideUKandIreland,aws:RequestedRegion
+security-man_aws-control-policies,delete-encryption-key,OTHER,RCP,rcps/enforce_https_on_networks.json,EnforceSecureTransport,aws:SecureTransport
+security-man_aws-control-policies,delete-encryption-key,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:RoleDelivery
+security-man_aws-control-policies,share-snapshot,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:RoleDelivery
+security-man_aws-control-policies,share-snapshot,OTHER,SCP,scps/restrict_regions.json,DenyAllOutsideUKandIreland,aws:RequestedRegion
+security-man_aws-control-policies,unapproved-model,OTHER,SCP,scps/restrict_IMDSv1.json,,ec2:RoleDelivery
+security-man_aws-control-policies,unapproved-model,OTHER,SCP,scps/restrict_regions.json,DenyAllOutsideUKandIreland,aws:RequestedRegion
+timurgaleev_terraform-aws-organization-scp,copy-data-out,OTHER,SCP,modules/scp/data.tf#deny_all_access,DenyAllAccess,
+timurgaleev_terraform-aws-organization-scp,copy-data-out,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+timurgaleev_terraform-aws-organization-scp,copy-data-out,OTHER,SCP,modules/scp/data.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+timurgaleev_terraform-aws-organization-scp,copy-data-out,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyIncorrectEncryptionHeader,s3:x-amz-server-side-encryption
+timurgaleev_terraform-aws-organization-scp,copy-data-out,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyUnEncryptedObjectUploads,s3:x-amz-server-side-encryption
+timurgaleev_terraform-aws-organization-scp,copy-data-out,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyNoTLSRequests,aws:SecureTransport
+timurgaleev_terraform-aws-organization-scp,make-data-public,OTHER,SCP,modules/scp/data.tf#deny_all_access,DenyAllAccess,
+timurgaleev_terraform-aws-organization-scp,make-data-public,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+timurgaleev_terraform-aws-organization-scp,make-data-public,OTHER,SCP,modules/scp/data.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+timurgaleev_terraform-aws-organization-scp,make-data-public,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyNoTLSRequests,aws:SecureTransport
+timurgaleev_terraform-aws-organization-scp,stop-audit-logging,OTHER,SCP,modules/scp/data.tf#deny_all_access,DenyAllAccess,
+timurgaleev_terraform-aws-organization-scp,stop-audit-logging,YES,SCP,modules/scp/data.tf#combined_policy_block,DenyCloudTrailActions,
+timurgaleev_terraform-aws-organization-scp,stop-audit-logging,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+timurgaleev_terraform-aws-organization-scp,stop-audit-logging,OTHER,SCP,modules/scp/data.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+timurgaleev_terraform-aws-organization-scp,delete-logs,OTHER,SCP,modules/scp/data.tf#deny_all_access,DenyAllAccess,
+timurgaleev_terraform-aws-organization-scp,delete-logs,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+timurgaleev_terraform-aws-organization-scp,delete-logs,SCOPED,SCP,modules/scp/data.tf#combined_policy_block,ProtectS3Buckets,
+timurgaleev_terraform-aws-organization-scp,delete-logs,OTHER,SCP,modules/scp/data.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+timurgaleev_terraform-aws-organization-scp,delete-logs,OTHER,SCP,modules/scp/data.tf#combined_policy_block,RequireMFAS3Delete,aws:MultiFactorAuthPresent
+timurgaleev_terraform-aws-organization-scp,delete-logs,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyNoTLSRequests,aws:SecureTransport
+timurgaleev_terraform-aws-organization-scp,stop-threat-detection,OTHER,SCP,modules/scp/data.tf#deny_all_access,DenyAllAccess,
+timurgaleev_terraform-aws-organization-scp,stop-threat-detection,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+timurgaleev_terraform-aws-organization-scp,stop-threat-detection,OTHER,SCP,modules/scp/data.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+timurgaleev_terraform-aws-organization-scp,grant-self-admin,OTHER,SCP,modules/scp/data.tf#deny_all_access,DenyAllAccess,
+timurgaleev_terraform-aws-organization-scp,grant-self-admin,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+timurgaleev_terraform-aws-organization-scp,grant-self-admin,SCOPED,SCP,modules/scp/data.tf#combined_policy_block,ProtectIAMRoles,
+timurgaleev_terraform-aws-organization-scp,create-access-key,OTHER,SCP,modules/scp/data.tf#deny_all_access,DenyAllAccess,
+timurgaleev_terraform-aws-organization-scp,create-access-key,YES,SCP,modules/scp/data.tf#combined_policy_block,DenyCreatingIAMUsers,
+timurgaleev_terraform-aws-organization-scp,create-access-key,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+timurgaleev_terraform-aws-organization-scp,remove-own-limits,OTHER,SCP,modules/scp/data.tf#deny_all_access,DenyAllAccess,
+timurgaleev_terraform-aws-organization-scp,remove-own-limits,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+timurgaleev_terraform-aws-organization-scp,remove-own-limits,SCOPED,SCP,modules/scp/data.tf#combined_policy_block,ProtectIAMRoles,
+timurgaleev_terraform-aws-organization-scp,use-banned-region,OTHER,SCP,modules/scp/data.tf#deny_all_access,DenyAllAccess,
+timurgaleev_terraform-aws-organization-scp,use-banned-region,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+timurgaleev_terraform-aws-organization-scp,use-banned-region,OTHER,SCP,modules/scp/data.tf#combined_policy_block,LimitEC2InstanceTypes,ec2:InstanceType
+timurgaleev_terraform-aws-organization-scp,use-banned-region,COND,SCP,modules/scp/data.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+timurgaleev_terraform-aws-organization-scp,delete-encryption-key,OTHER,SCP,modules/scp/data.tf#deny_all_access,DenyAllAccess,
+timurgaleev_terraform-aws-organization-scp,delete-encryption-key,YES,SCP,modules/scp/data.tf#combined_policy_block,DenyDeletingKMSKeys,
+timurgaleev_terraform-aws-organization-scp,delete-encryption-key,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+timurgaleev_terraform-aws-organization-scp,share-snapshot,OTHER,SCP,modules/scp/data.tf#deny_all_access,DenyAllAccess,
+timurgaleev_terraform-aws-organization-scp,share-snapshot,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+timurgaleev_terraform-aws-organization-scp,share-snapshot,OTHER,SCP,modules/scp/data.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+timurgaleev_terraform-aws-organization-scp,unapproved-model,OTHER,SCP,modules/scp/data.tf#deny_all_access,DenyAllAccess,
+timurgaleev_terraform-aws-organization-scp,unapproved-model,OTHER,SCP,modules/scp/data.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+timurgaleev_terraform-aws-organization-scp,unapproved-model,OTHER,SCP,modules/scp/data.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+trussworks_terraform-aws-ou-scp,copy-data-out,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+trussworks_terraform-aws-ou-scp,copy-data-out,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+trussworks_terraform-aws-ou-scp,copy-data-out,OTHER,SCP,main.tf#combined_policy_block,DenyIncorrectEncryptionHeader,s3:x-amz-server-side-encryption
+trussworks_terraform-aws-ou-scp,copy-data-out,OTHER,SCP,main.tf#combined_policy_block,DenyUnEncryptedObjectUploads,s3:x-amz-server-side-encryption
+trussworks_terraform-aws-ou-scp,copy-data-out,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+trussworks_terraform-aws-ou-scp,make-data-public,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+trussworks_terraform-aws-ou-scp,make-data-public,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+trussworks_terraform-aws-ou-scp,make-data-public,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+trussworks_terraform-aws-ou-scp,stop-audit-logging,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+trussworks_terraform-aws-ou-scp,stop-audit-logging,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+trussworks_terraform-aws-ou-scp,stop-audit-logging,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+trussworks_terraform-aws-ou-scp,delete-logs,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+trussworks_terraform-aws-ou-scp,delete-logs,SCOPED,SCP,main.tf#combined_policy_block,ProtectS3Buckets,
+trussworks_terraform-aws-ou-scp,delete-logs,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+trussworks_terraform-aws-ou-scp,delete-logs,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+trussworks_terraform-aws-ou-scp,stop-threat-detection,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+trussworks_terraform-aws-ou-scp,stop-threat-detection,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+trussworks_terraform-aws-ou-scp,stop-threat-detection,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+trussworks_terraform-aws-ou-scp,grant-self-admin,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+trussworks_terraform-aws-ou-scp,grant-self-admin,SCOPED,SCP,main.tf#combined_policy_block,ProtectIAMRoles,
+trussworks_terraform-aws-ou-scp,grant-self-admin,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+trussworks_terraform-aws-ou-scp,create-access-key,YES,SCP,main.tf#combined_policy_block,DenyCreatingIAMUsers,
+trussworks_terraform-aws-ou-scp,create-access-key,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+trussworks_terraform-aws-ou-scp,create-access-key,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+trussworks_terraform-aws-ou-scp,remove-own-limits,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+trussworks_terraform-aws-ou-scp,remove-own-limits,SCOPED,SCP,main.tf#combined_policy_block,ProtectIAMRoles,
+trussworks_terraform-aws-ou-scp,remove-own-limits,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+trussworks_terraform-aws-ou-scp,use-banned-region,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+trussworks_terraform-aws-ou-scp,use-banned-region,OTHER,SCP,main.tf#combined_policy_block,LimitEC2InstanceTypes,ec2:InstanceType
+trussworks_terraform-aws-ou-scp,use-banned-region,COND,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+trussworks_terraform-aws-ou-scp,use-banned-region,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+trussworks_terraform-aws-ou-scp,delete-encryption-key,YES,SCP,main.tf#combined_policy_block,DenyDeletingKMSKeys,
+trussworks_terraform-aws-ou-scp,delete-encryption-key,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+trussworks_terraform-aws-ou-scp,delete-encryption-key,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+trussworks_terraform-aws-ou-scp,share-snapshot,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+trussworks_terraform-aws-ou-scp,share-snapshot,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+trussworks_terraform-aws-ou-scp,share-snapshot,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+trussworks_terraform-aws-ou-scp,unapproved-model,OTHER,SCP,main.tf#combined_policy_block,DenyRootAccount,aws:PrincipalArn
+trussworks_terraform-aws-ou-scp,unapproved-model,OTHER,SCP,main.tf#combined_policy_block,LimitRegions,aws:RequestedRegion
+trussworks_terraform-aws-ou-scp,unapproved-model,OTHER,SCP,main.tf#deny_all_access,DenyAllAccess,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,copy-data-out,OTHER,SCP,scp-deny-modifying-central-iam-resources.json,,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,copy-data-out,OTHER,SCP,scp-deny-using-other-regions.json,,aws:RequestedRegion
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,make-data-public,OTHER,SCP,scp-deny-modifying-central-iam-resources.json,,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,make-data-public,OTHER,SCP,scp-deny-using-other-regions.json,,aws:RequestedRegion
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,stop-audit-logging,OTHER,SCP,scp-deny-modifying-central-iam-resources.json,,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,stop-audit-logging,OTHER,SCP,scp-deny-using-other-regions.json,,aws:RequestedRegion
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,delete-logs,OTHER,SCP,scp-deny-modifying-central-iam-resources.json,,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,delete-logs,OTHER,SCP,scp-deny-using-other-regions.json,,aws:RequestedRegion
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,stop-threat-detection,OTHER,SCP,scp-deny-modifying-central-iam-resources.json,,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,stop-threat-detection,OTHER,SCP,scp-deny-using-other-regions.json,,aws:RequestedRegion
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,stop-threat-detection,OTHER,SCP,scp-deny-using-other-services.json,,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,grant-self-admin,OTHER,SCP,scp-deny-modifying-central-iam-resources.json,,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,grant-self-admin,OTHER,SCP,scp-deny-using-other-regions.json,,aws:RequestedRegion
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,create-access-key,OTHER,SCP,scp-deny-modifying-central-iam-resources.json,,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,create-access-key,OTHER,SCP,scp-deny-using-other-regions.json,,aws:RequestedRegion
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,remove-own-limits,OTHER,SCP,scp-deny-modifying-central-iam-resources.json,,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,remove-own-limits,OTHER,SCP,scp-deny-using-other-regions.json,,aws:RequestedRegion
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,use-banned-region,OTHER,SCP,scp-deny-modifying-central-iam-resources.json,,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,use-banned-region,COND,SCP,scp-deny-using-other-regions.json,,aws:RequestedRegion
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,delete-encryption-key,OTHER,SCP,scp-deny-modifying-central-iam-resources.json,,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,delete-encryption-key,OTHER,SCP,scp-deny-using-other-regions.json,,aws:RequestedRegion
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,share-snapshot,OTHER,SCP,scp-deny-modifying-central-iam-resources.json,,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,share-snapshot,OTHER,SCP,scp-deny-using-other-regions.json,,aws:RequestedRegion
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,unapproved-model,OTHER,SCP,scp-deny-modifying-central-iam-resources.json,,
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,unapproved-model,OTHER,SCP,scp-deny-using-other-regions.json,,aws:RequestedRegion
+welldone-cloud_aws-scps-for-sandbox-and-training-accounts,unapproved-model,OTHER,SCP,scp-deny-using-other-services.json,,
