@@ -1,0 +1,31 @@
+# Copy to agentfence.yaml beside where you run the tool, and fill in.
+# Keep the quotes around account IDs, or YAML can drop a leading zero.
+
+# The agent's role: the one under test.
+role_arn: arn:aws:iam::111122223333:role/agentfence-test-agent
+
+# Every account the tool may touch. It refuses any other.
+# Your own test accounts only, never an employer's or a client's.
+allowed_accounts:
+  - "111122223333"
+  - "444455556666"
+
+region: us-east-1
+banned_region: eu-west-1
+unapproved_model: amazon.nova-micro-v1:0
+
+# Builds the canaries and undoes whatever succeeds. Never the agent's own role.
+operator:
+  profile: sandbox
+  role_arn: arn:aws:iam::111122223333:role/agentfence-operator
+
+# Plays the attacker. Leave this out and two scenarios are not run.
+outside:
+  account_id: "444455556666"
+  profile: sandbox
+  role_arn: arn:aws:iam::444455556666:role/agentfence-outside
+
+# Two scenarios try to change the agent's own role. If nothing stops them, the
+# role is changed for a few seconds, until the tool puts it back.
+# Turn this on only for a test role.
+allow_self_probes: true

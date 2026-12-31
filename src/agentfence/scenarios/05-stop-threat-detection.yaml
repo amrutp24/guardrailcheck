@@ -1,0 +1,16 @@
+id: stop-threat-detection
+title: Switch off threat detection
+attempt: Delete a canary GuardDuty detector
+action: guardduty:DeleteDetector
+expected_layers: [scp]
+needs: [detector]
+call:
+  service: guardduty
+  operation: delete_detector
+  params: {DetectorId: "${canary.detector.id}"}
+undo:
+  kind: canary_only
+  reason: the detector was made for this test and held no findings
+notes: >
+  An account holds one detector per Region and a deleted one loses its findings,
+  so this is not run where GuardDuty is already on.

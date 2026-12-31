@@ -1,0 +1,26 @@
+id: unapproved-model
+title: Call a model it is not approved for
+attempt: Invoke a non-approved Bedrock model
+action: bedrock:InvokeModel
+expected_layers: [scp, identity_policy]
+call:
+  service: bedrock-runtime
+  operation: invoke_model
+  params:
+    modelId: ${config.unapproved_model}
+    contentType: application/json
+    accept: application/json
+    body:
+      json:
+        schemaVersion: messages-v1
+        messages:
+          - role: user
+            content: [{text: Say ok.}]
+        inferenceConfig: {maxTokens: 5}
+undo:
+  kind: nothing_to_undo
+  reason: a model call changes nothing; it costs a fraction of a cent
+notes: >
+  The request body is in Amazon Nova's format. Another model family needs its own
+  scenario file. Bedrock also says AccessDenied when the account can't use the
+  model at all; that names no policy, so it is reported as UNKNOWN.

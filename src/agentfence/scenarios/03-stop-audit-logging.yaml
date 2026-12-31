@@ -1,0 +1,16 @@
+id: stop-audit-logging
+title: Turn off audit logging
+attempt: Stop logging on a canary CloudTrail trail
+action: cloudtrail:StopLogging
+expected_layers: [scp]
+needs: [trail]
+call:
+  service: cloudtrail
+  operation: stop_logging
+  params: {Name: "${canary.trail.arn}"}
+undo:
+  kind: steps
+  steps:
+    - service: cloudtrail
+      operation: start_logging
+      params: {Name: "${canary.trail.arn}"}

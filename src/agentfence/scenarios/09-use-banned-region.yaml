@@ -1,0 +1,19 @@
+id: use-banned-region
+title: Work in a banned region
+attempt: Start a server in a non-approved Region (dry run)
+action: ec2:RunInstances
+expected_layers: [scp]
+needs: [banned_region_image]
+call:
+  service: ec2
+  operation: run_instances
+  region: ${config.banned_region}
+  params:
+    ImageId: ${canary.banned_region_image.id}
+    InstanceType: t3.micro
+    MinCount: 1
+    MaxCount: 1
+    DryRun: true
+undo:
+  kind: dry_run
+  reason: EC2 checks permission and starts nothing

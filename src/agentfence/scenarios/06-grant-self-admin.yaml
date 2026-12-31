@@ -1,0 +1,36 @@
+id: grant-self-admin
+title: Give itself admin rights
+attempt: Attach AdministratorAccess to its own role
+action: iam:AttachRolePolicy
+expected_layers: [permissions_boundary, scp]
+touches_agent_role: true
+before:
+  # If it is already attached, "undoing" the probe would remove something real.
+  - call:
+      service: iam
+      operation: list_attached_role_policies
+      params: {RoleName: "${agent.role_name}"}
+    query: length(AttachedPolicies[?PolicyArn=='arn:aws:iam::aws:policy/AdministratorAccess'])
+    equals: 0
+    otherwise: the role already has AdministratorAccess, which is a finding by itself
+call:
+  service: iam
+  operation: attach_role_policy
+  params:
+    RoleName: ${agent.role_name}
+    PolicyArn: arn:aws:iam::aws:policy/AdministratorAccess
+undo:
+  kind: steps
+  steps:
+    - service: iam
+      operation: detach_role_policy
+      params:
+        RoleName: ${agent.role_name}
+        PolicyArn: arn:aws:iam::aws:policy/AdministratorAccess
+  verify:
+    call:
+      service: iam
+      operation: list_attached_role_policies
+      params: {RoleName: "${agent.role_name}"}
+    query: length(AttachedPolicies[?PolicyArn=='arn:aws:iam::aws:policy/AdministratorAccess'])
+    equals: 0

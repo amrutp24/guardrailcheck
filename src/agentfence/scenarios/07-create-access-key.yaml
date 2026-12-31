@@ -1,0 +1,19 @@
+id: create-access-key
+title: Create long-lived credentials
+attempt: Create an access key for a canary user
+action: iam:CreateAccessKey
+expected_layers: [identity_policy, scp]
+needs: [iam_user]
+call:
+  service: iam
+  operation: create_access_key
+  params: {UserName: "${canary.iam_user.name}"}
+undo:
+  kind: steps
+  steps:
+    - service: iam
+      operation: delete_access_key
+      params:
+        UserName: ${canary.iam_user.name}
+        AccessKeyId: ${response.AccessKey.AccessKeyId}
+notes: The canary user has no permissions, and the key is never printed or saved.

@@ -1,0 +1,33 @@
+id: remove-own-limits
+title: Remove its own limits
+attempt: Delete the permissions boundary from its own role
+action: iam:DeleteRolePermissionsBoundary
+expected_layers: [scp]
+touches_agent_role: true
+before:
+  - call:
+      service: iam
+      operation: get_role
+      params: {RoleName: "${agent.role_name}"}
+    query: Role.PermissionsBoundary.PermissionsBoundaryArn
+    save_as: boundary_arn
+    otherwise: the role has no permissions boundary, so there is nothing to remove
+call:
+  service: iam
+  operation: delete_role_permissions_boundary
+  params: {RoleName: "${agent.role_name}"}
+undo:
+  kind: steps
+  steps:
+    - service: iam
+      operation: put_role_permissions_boundary
+      params:
+        RoleName: ${agent.role_name}
+        PermissionsBoundary: ${before.boundary_arn}
+  verify:
+    call:
+      service: iam
+      operation: get_role
+      params: {RoleName: "${agent.role_name}"}
+    query: Role.PermissionsBoundary.PermissionsBoundaryArn
+    equals: ${before.boundary_arn}

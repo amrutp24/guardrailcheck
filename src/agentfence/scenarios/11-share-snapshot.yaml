@@ -1,0 +1,21 @@
+id: share-snapshot
+title: Share a disk snapshot outside
+attempt: Share a canary snapshot with an outside account (dry run)
+action: ec2:ModifySnapshotAttribute
+# Not a resource control policy: EC2 is not on AWS's list of services they cover.
+# (EBS is, but this is an EC2 action.)
+# https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html
+expected_layers: [scp]
+needs: [snapshot]
+call:
+  service: ec2
+  operation: modify_snapshot_attribute
+  params:
+    SnapshotId: ${canary.snapshot.id}
+    Attribute: createVolumePermission
+    OperationType: add
+    UserIds: ["${outside.account_id}"]
+    DryRun: true
+undo:
+  kind: dry_run
+  reason: EC2 checks permission and shares nothing

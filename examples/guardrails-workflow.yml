@@ -1,0 +1,42 @@
+# Copy to .github/workflows/guardrails.yml in the repository that holds your
+# guardrails. It is an example, not active here.
+#
+# The role in SANDBOX_ROLE_ARN is one GitHub may assume through OIDC, and it must
+# be among trusted_principal_arns in terraform/2-guardrails:
+# https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws
+#
+# Never trigger this on pull_request from forks: it holds AWS credentials.
+name: guardrails
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+  id-token: write
+
+# Two runs at once would trip over the one GuardDuty detector and the one role.
+concurrency: guardrails
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.SANDBOX_ROLE_ARN }}
+          aws-region: us-east-1
+      - id: guardrails
+        uses: ./ # the folder that holds action.yml
+        with:
+          config: agentfence.yaml
+      - if: always() && steps.guardrails.outputs.json
+        uses: actions/upload-artifact@v4
+        with:
+          name: guardrail-report
+          path: |
+            ${{ steps.guardrails.outputs.json }}
+            ${{ steps.guardrails.outputs.markdown }}

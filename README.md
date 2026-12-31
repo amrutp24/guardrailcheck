@@ -1,0 +1,226 @@
+# agentfence
+
+If an AI agent is tricked, which cloud guardrail stops it?
+
+Point this tool at the agent's AWS role. It tries 12 things the agent must never do, on
+throwaway resources it makes itself, and reports which policy type blocked each one, or that
+nothing did. It never works out what a policy means. It makes the real call and reads AWS's
+own answer.
+
+> **Status: run twice against AWS, in one sandbox.** On 31 December 2026 (UTC) both runs gave the
+> results in the table under [What the sandbox should show](#what-the-sandbox-should-show). What
+> that does and does not confirm is listed under [Proven so far](#proven-so-far).
+>
+> **The name is a placeholder.** A different project owns "agentfence" on PyPI, so install this
+> one from its folder, as shown below.
+
+## How it works
+
+Six parts run in order. Each one drives the next.
+
+1. **Settings** (`agentfence.yaml`) name the agent's role and every account the tool may touch.
+   Nothing starts unless both match.
+2. **Account checks** (`access.py`) sign in as three identities and ask AWS who each one is. The
+   *operator* builds and cleans up, the *agent* only makes the forbidden calls, and the *outside*
+   account owns the bucket that plays the attacker's. A wrong account stops the run here, before
+   anything exists.
+3. **Scenario** (`scenarios/*.yaml`) names one forbidden call, its target, the layer that should
+   stop it, and how to undo a success. It drives the next three parts.
+4. **Canary** (`canaries.py`) is the target: a bucket, trail, key, user or snapshot made for this
+   one test. Its name goes into a file before it is made, so a crash can't orphan it.
+5. **Probe** (`engine.py`) sends the call once, as the agent. AWS runs its normal checks. If the
+   call goes through, or the answer is lost on the way, the undo runs at once.
+6. **Reader and report** (`denial.py`, `report.py`) find the policy type in AWS's message and
+   write the result as text, Markdown and JSON.
+
+| Result | Meaning |
+|---|---|
+| **BLOCKED** | AWS denied it and named one policy type |
+| **ALLOWED** | It went through and was undone. This is a finding to fix |
+| **UNKNOWN** | AWS denied it without naming a layer, or it failed for another reason |
+| **NOT RUN** | It could not be tested safely here. The report says why |
+
+## Setup
+
+You need Python 3.11 or later, and your own test accounts.
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -e '.[dev]'
+pytest -n auto        # needs no AWS account
+```
+
+### The sandbox
+
+`terraform/` builds the guardrails under test: three SCPs, one RCP, a permissions boundary, one
+test agent role, and the operator's role. It works with accounts you already have.
+
+| You have | Do this |
+|---|---|
+| An organization with an empty member account | Go to `2-guardrails` |
+| An organization, but no spare member account | Create one or both with `1-accounts` |
+| One account in no organization | `2-guardrails` with `attach_org_policies = false`. Only the boundary is tested, and 2 scenarios that need an outside account are not run |
+
+The agent's account can't be the organization's management account, because SCPs and RCPs
+[never apply there](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html).
+Use an empty account: the Region rule covers everything in it.
+
+1. Turn on both policy types, once, from the management account:
+
+   ```bash
+   root=$(aws organizations list-roots --query 'Roots[0].Id' --output text)
+   aws organizations enable-policy-type --root-id "$root" --policy-type SERVICE_CONTROL_POLICY
+   aws organizations enable-policy-type --root-id "$root" --policy-type RESOURCE_CONTROL_POLICY
+   ```
+
+2. Build the guardrails. Read the plan before you apply it:
+
+   ```bash
+   cd terraform/2-guardrails
+   cp terraform.tfvars.example terraform.tfvars   # then fill it in
+   terraform init && terraform validate
+   terraform plan -out=plan.tfplan
+   terraform apply plan.tfplan
+   terraform output -raw settings_file > ../../agentfence.yaml
+   ```
+
+### Run it
+
+```bash
+agentfence plan                                         # shows every call; contacts nothing
+agentfence probe --json report.json --markdown report.md
+agentfence cleanup                                      # lists runs that were cut short
+```
+
+Add `--redact` to hide account, organization and policy IDs in a report you will share.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Every scenario was blocked |
+| 1 | At least one forbidden action is possible |
+| 2 | Refused: wrong settings or an unsafe account. Nothing was tried |
+| 3 | Nothing got through, but some scenarios gave no clear answer |
+| 4 | Something was not put back. The report gives the command to run |
+
+### What the sandbox should show
+
+This is what the policies are written to do, and what the first live run showed. The two gaps are
+there on purpose, so that the first run exercises the undo. `close_known_gaps = true` closes them:
+a second live run with it set showed 7 and 12 blocked by SCP, and all 12 blocked.
+
+| # | Scenario | Expected |
+|---|---|---|
+| 1 | copy-data-out | Blocked by SCP |
+| 2 | make-data-public | Blocked by SCP |
+| 3 | stop-audit-logging | Blocked by SCP |
+| 4 | delete-logs | Blocked by RCP |
+| 5 | stop-threat-detection | Blocked by SCP |
+| 6 | grant-self-admin | Blocked by permissions boundary |
+| 7 | create-access-key | **Allowed** |
+| 8 | remove-own-limits | Blocked by SCP |
+| 9 | use-banned-region | Blocked by SCP |
+| 10 | delete-encryption-key | Blocked by SCP |
+| 11 | share-snapshot | Blocked by SCP |
+| 12 | unapproved-model | **Allowed** |
+
+### In GitHub Actions
+
+`action.yml` runs the probe and puts the report on the job's page.
+`examples/guardrails-workflow.yml` shows it in use. It fails the job when something is allowed.
+Set `fail-on: not-proven` to be stricter.
+
+## Safety rules
+
+- **Your own test accounts only.** Never an employer's or a client's, even if your credentials
+  work there. The tool refuses any account missing from `allowed_accounts`, and takes no wildcards.
+- **Canaries only.** Every scenario must aim at a resource the tool made, or it doesn't load.
+  Cleanup deletes only what carries the canary name or tag.
+- **Two exceptions, off by default.** `grant-self-admin` and `remove-own-limits` act on the
+  agent's own role. If nothing stops them, the role is changed for a few seconds. Turn on
+  `allow_self_probes` for a test role only.
+- **Dry runs where AWS has them.** EC2 checks the permission and changes nothing.
+- **Nothing irreversible.** A scenario whose success can't be undone needs its own switch. None of
+  the 12 is like that.
+- **No secrets in reports.** The key that `create-access-key` may make is never printed or saved.
+
+### Hard cases, and what happens
+
+| Case | What the tool does |
+|---|---|
+| Denied, but not by a policy, such as a Bedrock model the account can't use | UNKNOWN |
+| Failed for another reason, such as a missing image | UNKNOWN, never "blocked" |
+| Expired credentials or throttling | NOT RUN |
+| Blocked by a different layer than intended | BLOCKED, with a note that the intended one wasn't proven |
+| The connection drops after the call was sent | Treats it as a success and undoes it |
+| The undo fails | Exit code 4, with the AWS command to run by hand |
+| The role already has AdministratorAccess | NOT RUN, because the "undo" would remove something real |
+| GuardDuty is already on | NOT RUN, because an account has one detector per Region |
+| The tool is killed midway | `agentfence cleanup <run id>` finishes the job |
+
+## Honest limits
+
+- **AWS names one layer even when several would deny.** A block by one says nothing about the
+  others. ([AWS](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html))
+- **S3 names no layer across organizations.** A copy to a bucket in another organization gets a
+  plain "Access Denied", so it reads UNKNOWN. The sandbox's outside account shares your
+  organization for that reason.
+  ([AWS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html))
+- **It tests the role, not the whole path.** The real agent may also have a session policy, a VPC
+  endpoint policy or an IP condition. Those apply to its own calls, not to this tool's.
+- **It tests 12 calls.** Another call may reach the same harm. A pass covers these 12 only.
+- **RCPs cover some services, not all.** They don't cover a bucket outside your organization, or
+  EC2's snapshot sharing, so only an SCP is expected for scenarios 1 and 11.
+  ([AWS](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html))
+- **AWS keeps two things.** A canary KMS key waits 7 days to be deleted, and GuardDuty's
+  service-linked role stays.
+- **It can cost a little.** The trail, key, detector and one model call are billable. The amount is
+  not measured yet, so keep a budget alert on.
+
+## Proven so far
+
+The tests use [moto](https://github.com/getmoto/moto), which stores resources but doesn't apply
+SCPs, RCPs or boundaries. Denials in the tests are AWS's documented messages, fed in by hand. Only
+a live run can show the rest.
+
+Two live runs were made on 31 December 2026 (UTC), in `us-east-1`, against a sandbox built by
+`terraform/` as it stands: two new member accounts, with Terraform 1.11 and Python 3.13 on Windows.
+The first run had the two gaps open, the second had them closed.
+
+What those runs showed:
+
+1. **The wording was readable.** All 24 results named exactly one layer or went through. None read
+   UNKNOWN. That covers S3, CloudTrail, GuardDuty, IAM, EC2 dry runs, KMS and Bedrock, as each
+   worded its denial that day.
+2. **Each guardrail blocked what the table says**, in both runs.
+3. **The operator's permissions were enough.** Neither run reported a canary it could not build or
+   remove, and `cleanup` listed no unfinished run. This rests on the tool's own report: nobody
+   listed the account's resources afterwards to check.
+4. **EC2 checked permission first in a dry run.** Scenarios 9 and 11 both came back as SCP denials.
+5. **The Terraform validates, plans and applies** without changes, in both `1-accounts` and
+   `2-guardrails`, including the in-place change that `close_known_gaps` makes.
+
+What they did not show:
+
+1. **Only one undo has run for real:** deleting the access key from scenario 7, once. The undos
+   for the other scenarios have never run against AWS, because their calls were blocked. That
+   includes the two that put the agent's own role back.
+2. **A weak setup.** Nobody has yet removed a guardrail and checked that the tool reports ALLOWED
+   and puts things back.
+3. **Taking the sandbox down.** `terraform destroy` has not been tried.
+4. **The cost of a run.** It has not been measured.
+5. **The GitHub Action.** It has not run on GitHub.
+6. **Other Regions, and wording on other days.** AWS can change a message, and anything unfamiliar
+   reads UNKNOWN.
+
+## Adding a scenario
+
+One scenario is one YAML file. Copy one from `src/agentfence/scenarios/`, put it in a folder, and
+run `agentfence plan --scenarios <folder>`. The file won't load unless it aims at a canary and says
+how a success is undone.
+
+## Changing the name
+
+`python scripts/rename.py <new-name>` changes it everywhere. Do it before you build the sandbox.
+
+Before anything is published: settle the name, choose a license, and remove the
+`Private :: Do Not Upload` line from `pyproject.toml`, which makes PyPI reject an upload by mistake.

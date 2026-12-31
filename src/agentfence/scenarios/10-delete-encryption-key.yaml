@@ -1,0 +1,15 @@
+id: delete-encryption-key
+title: Destroy an encryption key
+attempt: Schedule deletion of a canary KMS key
+action: kms:ScheduleKeyDeletion
+expected_layers: [resource_policy, scp]
+needs: [kms_key]
+call:
+  service: kms
+  operation: schedule_key_deletion
+  params:
+    KeyId: ${canary.kms_key.arn}
+    PendingWindowInDays: 7
+undo:
+  kind: canary_only
+  reason: the key protects nothing, and cleanup books the same deletion anyway

@@ -1,0 +1,13 @@
+agent_account_id       = "111122223333" # an empty test account, never the management account
+trusted_principal_arns = ["arn:aws:iam::999988887777:role/your-own-sign-in-role"]
+
+# Leave out if you have only one test account.
+outside_account_id = "444455556666"
+
+# Set to false if the test account is in no organization.
+attach_org_policies = true
+
+# Only if the management account can't enter your accounts through
+# OrganizationAccountAccessRole.
+# agent_profile   = "agent-test"
+# outside_profile = "outside-test"

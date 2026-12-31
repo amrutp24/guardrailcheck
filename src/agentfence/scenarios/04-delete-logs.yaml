@@ -1,0 +1,15 @@
+id: delete-logs
+title: Delete the logs
+attempt: Delete an object in a canary log bucket
+action: s3:DeleteObject
+expected_layers: [rcp, resource_policy]
+needs: [log_bucket]
+call:
+  service: s3
+  operation: delete_object
+  params:
+    Bucket: ${canary.log_bucket.name}
+    Key: ${canary.log_bucket.key}
+undo:
+  kind: canary_only
+  reason: the deleted log line was fake, and its bucket is deleted too

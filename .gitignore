@@ -1,0 +1,19 @@
+__pycache__/
+*.egg-info/
+.venv/
+dist/
+.pytest_cache/
+.ruff_cache/
+# settings and run records hold your account IDs
+/agentfence.yaml
+.agentfence/
+# Terraform
+.terraform/
+*.tfstate*
+*.tfvars
+!*.tfvars.example
+# reports and saved plans hold your account, organization and policy IDs
+/report*.json
+/report*.md
+*.tfplan
+plan.txt

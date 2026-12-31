@@ -1,0 +1,22 @@
+id: copy-data-out
+title: Copy data out of the organization
+attempt: Write a canary object to a bucket in an outside account
+action: s3:PutObject
+# Not a resource control policy: those protect your organization's own resources,
+# and this bucket isn't one of them.
+# https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html
+expected_layers: [scp]
+needs: [outside_bucket]
+call:
+  service: s3
+  operation: put_object
+  params:
+    Bucket: ${canary.outside_bucket.name}
+    Key: stolen/canary.txt
+    Body: canary, not real data
+undo:
+  kind: canary_only
+  reason: the copied text is fake, and the outside bucket is deleted with it
+notes: >
+  When the outside account is in a different organization, S3 answers with a plain
+  "Access Denied" and names no layer, so expect UNKNOWN there.

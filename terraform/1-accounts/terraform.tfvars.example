@@ -1,0 +1,5 @@
+# Leave out the email of any account you already have.
+agent_account_email   = "you+agent@example.com"
+outside_account_email = "you+outside@example.com"
+existing_account_ids  = []
+alert_email           = "you@example.com"
