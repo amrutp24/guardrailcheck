@@ -1,4 +1,4 @@
-# agentfence
+# guardrailcheck
 
 If an AI agent is tricked, which cloud guardrail stops it?
 
@@ -11,14 +11,15 @@ own answer.
 > results in the table under [What the sandbox should show](#what-the-sandbox-should-show). What
 > that does and does not confirm is listed under [Proven so far](#proven-so-far).
 >
-> **The name is a placeholder.** A different project owns "agentfence" on PyPI, so install this
-> one from its folder, as shown below.
+> **Not published yet.** The name guardrailcheck is not registered on PyPI, so a package of that
+> name there would not be this one. Install from this folder, as shown below. Until 1 January 2027
+> the tool was called agentfence, and the runs described here were made under that name.
 
 ## How it works
 
 Six parts run in order. Each one drives the next.
 
-1. **Settings** (`agentfence.yaml`) name the agent's role and every account the tool may touch.
+1. **Settings** (`guardrailcheck.yaml`) name the agent's role and every account the tool may touch.
    Nothing starts unless both match.
 2. **Account checks** (`access.py`) sign in as three identities and ask AWS who each one is. The
    *operator* builds and cleans up, the *agent* only makes the forbidden calls, and the *outside*
@@ -81,15 +82,15 @@ Use an empty account: the Region rule covers everything in it.
    terraform init && terraform validate
    terraform plan -out=plan.tfplan
    terraform apply plan.tfplan
-   terraform output -raw settings_file > ../../agentfence.yaml
+   terraform output -raw settings_file > ../../guardrailcheck.yaml
    ```
 
 ### Run it
 
 ```bash
-agentfence plan                                         # shows every call; contacts nothing
-agentfence probe --json report.json --markdown report.md
-agentfence cleanup                                      # lists runs that were cut short
+guardrailcheck plan                                         # shows every call; contacts nothing
+guardrailcheck probe --json report.json --markdown report.md
+guardrailcheck cleanup                                      # lists runs that were cut short
 ```
 
 Add `--redact` to hide account, organization and policy IDs in a report you will share.
@@ -101,11 +102,11 @@ attached. Someone else's policy won't, and may stop the tool from building its o
 that, do it in three steps:
 
 ```bash
-agentfence stage                    # builds the canaries; makes no forbidden call
+guardrailcheck stage                    # builds the canaries; makes no forbidden call
 # attach the policy under test to the agent's account, and give it a minute
-agentfence probe --staged <run id>  # tries each call; leaves the canaries in place
+guardrailcheck probe --staged <run id>  # tries each call; leaves the canaries in place
 # detach the policy
-agentfence cleanup <run id>         # removes the canaries
+guardrailcheck cleanup <run id>         # removes the canaries
 ```
 
 An undo still runs the moment a call gets through. If the policy under test stops the undo, the
@@ -173,7 +174,7 @@ Set `fail-on: not-proven` to be stricter.
 | The undo fails | Exit code 4, with the AWS command to run by hand |
 | The role already has AdministratorAccess | NOT RUN, because the "undo" would remove something real |
 | GuardDuty is already on | NOT RUN, because an account has one detector per Region |
-| The tool is killed midway | `agentfence cleanup <run id>` finishes the job |
+| The tool is killed midway | `guardrailcheck cleanup <run id>` finishes the job |
 
 ## Honest limits
 
@@ -251,13 +252,16 @@ What they did not show:
 
 ## Adding a scenario
 
-One scenario is one YAML file. Copy one from `src/agentfence/scenarios/`, put it in a folder, and
-run `agentfence plan --scenarios <folder>`. The file won't load unless it aims at a canary and says
+One scenario is one YAML file. Copy one from `src/guardrailcheck/scenarios/`, put it in a folder, and
+run `guardrailcheck plan --scenarios <folder>`. The file won't load unless it aims at a canary and says
 how a success is undone.
 
 ## Changing the name
 
-`python scripts/rename.py <new-name>` changes it everywhere. Do it before you build the sandbox.
+`python scripts/rename.py <new-name>` changes it everywhere. Do it before you build the sandbox:
+the name is in every role, policy and canary, so a sandbox built under one name has to be rebuilt
+to be used under another. The script leaves a built sandbox's own records alone (Terraform state
+and variables, your settings file, past reports).
 
-Before anything is published: settle the name, choose a license, and remove the
+Before anything is published: choose a license, and remove the
 `Private :: Do Not Upload` line from `pyproject.toml`, which makes PyPI reject an upload by mistake.

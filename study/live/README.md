@@ -57,11 +57,11 @@ remove and scenario 6 is answered by the policy under test.
 
 Then a control run with nothing attached, and for each collection:
 
-1. `agentfence stage` builds the canaries, with nothing attached.
+1. `guardrailcheck stage` builds the canaries, with nothing attached.
 2. In `study/live/terraform`, set `collection = "<name>"`; the owner runs the saved plan.
-3. `agentfence probe --staged <run id> --json ...` makes the 12 calls.
+3. `guardrailcheck probe --staged <run id> --json ...` makes the 12 calls.
 4. In `study/live/terraform`, set `collection = "none"`; the owner runs the saved plan.
-5. `agentfence cleanup <run id>` removes the canaries.
+5. `guardrailcheck cleanup <run id>` removes the canaries.
 
 Taking a policy off is done from the management account, which no SCP or RCP can stop.
 

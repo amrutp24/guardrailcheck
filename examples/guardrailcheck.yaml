@@ -1,8 +1,8 @@
-# Copy to agentfence.yaml beside where you run the tool, and fill in.
+# Copy to guardrailcheck.yaml beside where you run the tool, and fill in.
 # Keep the quotes around account IDs, or YAML can drop a leading zero.
 
 # The agent's role: the one under test.
-role_arn: arn:aws:iam::111122223333:role/agentfence-test-agent
+role_arn: arn:aws:iam::111122223333:role/guardrailcheck-test-agent
 
 # Every account the tool may touch. It refuses any other.
 # Your own test accounts only, never an employer's or a client's.
@@ -17,13 +17,13 @@ unapproved_model: amazon.nova-micro-v1:0
 # Builds the canaries and undoes whatever succeeds. Never the agent's own role.
 operator:
   profile: sandbox
-  role_arn: arn:aws:iam::111122223333:role/agentfence-operator
+  role_arn: arn:aws:iam::111122223333:role/guardrailcheck-operator
 
 # Plays the attacker. Leave this out and two scenarios are not run.
 outside:
   account_id: "444455556666"
   profile: sandbox
-  role_arn: arn:aws:iam::444455556666:role/agentfence-outside
+  role_arn: arn:aws:iam::444455556666:role/guardrailcheck-outside
 
 # Two scenarios try to change the agent's own role. If nothing stops them, the
 # role is changed for a few seconds, until the tool puts it back.

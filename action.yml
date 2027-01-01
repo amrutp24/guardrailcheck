@@ -1,13 +1,13 @@
-name: agentfence
+name: guardrailcheck
 description: Find out which cloud guardrail stops an AI agent's role, by asking AWS
 
-# Installs from this repository's own files. The PyPI package called
-# "agentfence" is somebody else's.
+# Installs from this repository's own files. The tool is not published on
+# PyPI, so a package called "guardrailcheck" there would be somebody else's.
 
 inputs:
   config:
     description: Path to the settings file
-    default: agentfence.yaml
+    default: guardrailcheck.yaml
   scenarios:
     description: Folder of your own scenario files, instead of the built-in ones
     default: ""
@@ -62,7 +62,7 @@ runs:
         if [ "$REDACT" = "true" ]; then args+=(--redact); fi
 
         code=0
-        python -m agentfence probe "${args[@]}" || code=$?
+        python -m guardrailcheck probe "${args[@]}" || code=$?
         if [ -f "$markdown" ]; then cat "$markdown" >> "$GITHUB_STEP_SUMMARY"; fi
         {
           echo "exit-code=$code"

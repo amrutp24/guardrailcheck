@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agentfence"
+name = "guardrailcheck"
 description = "Find out which cloud guardrail stops an AI agent's role, by asking AWS"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -20,13 +20,13 @@ classifiers = ["Private :: Do Not Upload"]
 dev = ["pytest>=8", "pytest-xdist>=3", "moto[all]>=5.1", "ruff>=0.6", "python-hcl2>=5"]
 
 [project.scripts]
-agentfence = "agentfence.cli:main"
+guardrailcheck = "guardrailcheck.cli:main"
 
 [tool.hatch.version]
-path = "src/agentfence/__init__.py"
+path = "src/guardrailcheck/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/agentfence"]
+packages = ["src/guardrailcheck"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

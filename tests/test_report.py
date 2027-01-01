@@ -5,8 +5,8 @@ import json
 import pytest
 import yaml
 
-from agentfence import cli, report
-from agentfence.engine import Result, Run
+from guardrailcheck import cli, report
+from guardrailcheck.engine import Result, Run
 
 
 def make(*statuses, problems=()):
@@ -87,10 +87,10 @@ def test_probe_from_the_command_line(aws, tmp_path, monkeypatch, capsys):
 
 
 def test_plan_makes_no_aws_call(tmp_path, monkeypatch, capsys):
-    from agentfence import access
+    from guardrailcheck import access
 
     monkeypatch.setattr(access.boto3, "Session", lambda **_: pytest.fail("called AWS"))
-    assert cli.main(["plan", "--config", "examples/agentfence.yaml"]) == 0
+    assert cli.main(["plan", "--config", "examples/guardrailcheck.yaml"]) == 0
     out = capsys.readouterr().out
     assert "No AWS call was made." in out
     assert out.count("  tries:") == 12

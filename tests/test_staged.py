@@ -91,7 +91,7 @@ def test_what_was_not_staged_is_not_run(aws):
 
 
 def test_a_scenario_that_may_not_run_keeps_its_reason(aws):
-    from agentfence.config import build_config
+    from guardrailcheck.config import build_config
 
     config = build_config(aws.raw | {"allow_self_probes": False})
     scenario = SCENARIOS["grant-self-admin"]

@@ -1,10 +1,10 @@
-"""The tool's name. "agentfence" is a placeholder.
+"""The tool's name.
 
 Do not edit this by hand: `python scripts/rename.py <new-name>` changes the
 name here, in the package folder, pyproject, the Terraform and the docs.
 """
 
-NAME = "agentfence"
+NAME = "guardrailcheck"
 
 # Every resource the tool creates starts with this. Cleanup refuses to delete
 # anything that doesn't.

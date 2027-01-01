@@ -32,7 +32,7 @@ jobs:
       - id: guardrails
         uses: ./ # the folder that holds action.yml
         with:
-          config: agentfence.yaml
+          config: guardrailcheck.yaml
       - if: always() && steps.guardrails.outputs.json
         uses: actions/upload-artifact@v4
         with:

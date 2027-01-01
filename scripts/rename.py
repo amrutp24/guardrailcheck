@@ -3,6 +3,10 @@
 Changes the name everywhere at once: package folder, settings, Terraform,
 action, docs and tests. Check first that the name is free on PyPI and GitHub.
 Rename before the sandbox is built, or the Terraform will want to replace it.
+
+Files that record a sandbox already built keep the old name, because that is
+what is deployed: Terraform state, variables and saved plans, your settings
+file and past reports.
 """
 
 import re
@@ -10,6 +14,16 @@ import sys
 from pathlib import Path
 
 SKIP = {".git", ".venv", "__pycache__", ".terraform", ".pytest_cache", ".ruff_cache", "dist"}
+DEPLOYED = ("*.tfstate", "*.tfstate.*", "*.tfvars", "*.tfplan", "plan.txt")
+
+
+def _records_a_sandbox(path: Path, root: Path, old: str) -> bool:
+    if any(path.match(pattern) for pattern in DEPLOYED):
+        return True
+    at_root = path.parent == root
+    return at_root and (
+        path.name == f"{old}.yaml" or path.match("report*.json") or path.match("report*.md")
+    )
 
 
 def rename(root: Path, new: str) -> int:
@@ -22,6 +36,7 @@ def rename(root: Path, new: str) -> int:
 
     paths = [p for p in root.rglob("*") if not SKIP & set(p.relative_to(root).parts)]
     paths = [p for p in paths if not any(part.endswith(".egg-info") for part in p.parts)]
+    paths = [p for p in paths if not _records_a_sandbox(p, root, old)]
     changed = 0
     for path in (p for p in paths if p.is_file()):
         try:

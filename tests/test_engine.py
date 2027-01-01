@@ -6,7 +6,7 @@ import pytest
 from botocore.exceptions import ReadTimeoutError
 from conftest import ADMIN, SCENARIOS
 
-from agentfence.engine import Engine
+from guardrailcheck.engine import Engine
 
 SCP_ARN = "arn:aws:organizations::1:policy/o-exampleorgid/service_control_policy/p-examplepolicyid"
 CALLS = {s.id: (s.call.service, "".join(p.title() for p in s.call.operation.split("_"))) for s in SCENARIOS.values()}  # fmt: skip
@@ -195,10 +195,10 @@ def test_canary_that_cannot_be_built_means_not_run(aws):
 def test_crash_between_making_and_recording_is_found_by_name(aws):
     """The key exists, but the state file only says one was about to be made."""
     engine = aws.engine(run_id="run2")
-    engine.ledger.plan_canary("agentfence-canary-run2-aa-key", "kms_key")
-    from agentfence.canaries import CANARIES
+    engine.ledger.plan_canary("guardrailcheck-canary-run2-aa-key", "kms_key")
+    from guardrailcheck.canaries import CANARIES
 
-    CANARIES["kms_key"].create(engine, "agentfence-canary-run2-aa-key")
+    CANARIES["kms_key"].create(engine, "guardrailcheck-canary-run2-aa-key")
     assert "keys" in aws.leftovers()
     assert aws.engine(run_id="run2").clean_up_after(SCENARIOS.values()) == []
     assert aws.leftovers() == {}
@@ -211,7 +211,7 @@ def test_cleanup_refuses_what_is_not_a_canary(aws):
     engine = aws.engine(run_id="run3")
     for name, kind, attrs in [
         ("payroll", "data_bucket", {"name": "payroll"}),
-        ("agentfence-canary-run3-aa-key", "kms_key", {"id": key}),
+        ("guardrailcheck-canary-run3-aa-key", "kms_key", {"id": key}),
     ]:
         engine.ledger.plan_canary(name, kind)
         engine.ledger.canary_made(name, attrs)

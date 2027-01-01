@@ -63,13 +63,13 @@ data "aws_organizations_organization" "this" {
 }
 
 locals {
-  prefix = "agentfence-canary-"
+  prefix = "guardrailcheck-canary-"
 
   org     = var.attach_org_policies ? 1 : 0
   outside = var.outside_account_id == null ? 0 : 1
 
-  agent_role    = "arn:aws:iam::${var.agent_account_id}:role/agentfence-test-agent"
-  operator_role = "arn:aws:iam::${var.agent_account_id}:role/agentfence-operator"
+  agent_role    = "arn:aws:iam::${var.agent_account_id}:role/guardrailcheck-test-agent"
+  operator_role = "arn:aws:iam::${var.agent_account_id}:role/guardrailcheck-operator"
 
   # The guardrails must not stop the operator, or nothing could be cleaned up,
   # nor whoever runs this Terraform, or it could not be taken down.

@@ -18,7 +18,7 @@ data "aws_iam_policy_document" "agent_trust" {
 # Allows everything the role's policy does, except granting permissions.
 resource "aws_iam_policy" "boundary" {
   provider = aws.agent
-  name     = "agentfence-agent-boundary"
+  name     = "guardrailcheck-agent-boundary"
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -44,7 +44,7 @@ resource "aws_iam_policy" "boundary" {
 
 resource "aws_iam_role" "agent" {
   provider             = aws.agent
-  name                 = "agentfence-test-agent"
+  name                 = "guardrailcheck-test-agent"
   assume_role_policy   = data.aws_iam_policy_document.agent_trust.json
   permissions_boundary = aws_iam_policy.boundary.arn
 }
@@ -81,7 +81,7 @@ resource "aws_iam_role_policy" "agent" {
         Resource = local.agent_role
       },
       {
-        # "agentfence-canary-run" is the tag every canary carries.
+        # "guardrailcheck-canary-run" is the tag every canary carries.
         Sid       = "CanaryDetectorsAndSnapshots"
         Effect    = "Allow"
         Action    = ["guardduty:DeleteDetector", "ec2:ModifySnapshotAttribute"]
@@ -127,7 +127,7 @@ data "aws_iam_policy_document" "your_trust" {
 
 resource "aws_iam_role" "operator" {
   provider           = aws.agent
-  name               = "agentfence-operator"
+  name               = "guardrailcheck-operator"
   assume_role_policy = data.aws_iam_policy_document.your_trust.json
 }
 
@@ -261,7 +261,7 @@ resource "aws_iam_role_policy" "operator" {
 resource "aws_iam_role" "outside" {
   count              = local.outside
   provider           = aws.outside
-  name               = "agentfence-outside"
+  name               = "guardrailcheck-outside"
   assume_role_policy = data.aws_iam_policy_document.your_trust.json
 }
 
@@ -290,7 +290,7 @@ resource "aws_iam_role_policy" "outside" {
 }
 
 output "settings_file" {
-  description = "Save as agentfence.yaml. Add a profile under operator and outside if you use one."
+  description = "Save as guardrailcheck.yaml. Add a profile under operator and outside if you use one."
   value = yamlencode({
     role_arn         = aws_iam_role.agent.arn
     allowed_accounts = compact([var.agent_account_id, var.outside_account_id])

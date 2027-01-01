@@ -4,10 +4,10 @@ from dataclasses import replace
 
 import pytest
 
-from agentfence import access
-from agentfence.access import Refused, connect
-from agentfence.config import ConfigError, Outside, build_config
-from agentfence.scenario import ScenarioError, load_builtin, parse_scenario
+from guardrailcheck import access
+from guardrailcheck.access import Refused, connect
+from guardrailcheck.config import ConfigError, Outside, build_config
+from guardrailcheck.scenario import ScenarioError, load_builtin, parse_scenario
 
 GOOD = {
     "role_arn": "arn:aws:iam::111122223333:role/agent",

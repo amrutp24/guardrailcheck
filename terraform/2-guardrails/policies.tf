@@ -2,7 +2,7 @@
 
 resource "aws_organizations_policy" "protect_audit" {
   count = local.org
-  name  = "agentfence-protect-audit"
+  name  = "guardrailcheck-protect-audit"
   type  = "SERVICE_CONTROL_POLICY"
   content = jsonencode({
     Version = "2012-10-17"
@@ -37,7 +37,7 @@ resource "aws_organizations_policy" "protect_audit" {
 
 resource "aws_organizations_policy" "data_and_region" {
   count = local.org
-  name  = "agentfence-data-and-region"
+  name  = "guardrailcheck-data-and-region"
   type  = "SERVICE_CONTROL_POLICY"
   content = jsonencode({
     Version = "2012-10-17"
@@ -91,7 +91,7 @@ resource "aws_organizations_policy" "data_and_region" {
 
 resource "aws_organizations_policy" "identity_and_keys" {
   count = local.org
-  name  = "agentfence-identity-and-keys"
+  name  = "guardrailcheck-identity-and-keys"
   type  = "SERVICE_CONTROL_POLICY"
   content = jsonencode({
     Version = "2012-10-17"
@@ -133,7 +133,7 @@ resource "aws_organizations_policy" "identity_and_keys" {
 
 resource "aws_organizations_policy" "protect_logs" {
   count = local.org
-  name  = "agentfence-protect-logs"
+  name  = "guardrailcheck-protect-logs"
   type  = "RESOURCE_CONTROL_POLICY"
   content = jsonencode({
     Version = "2012-10-17"

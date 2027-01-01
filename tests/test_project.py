@@ -40,7 +40,7 @@ def test_agent_role_may_try_every_scenario():
 def test_operator_may_make_every_undo_and_canary_call():
     roles = (GUARDRAILS / "roles.tf").read_text()
     operator = roles.split('"operator" {')[2].split("# --- The outside account")[0]
-    canaries = (ROOT / "src/agentfence/canaries.py").read_text()
+    canaries = (ROOT / "src/guardrailcheck/canaries.py").read_text()
     calls = set(re.findall(r"\b(?:s3|trail|iam|kms|ebs|ec2|guardduty)\.([a-z_]+)\(", canaries))
     calls |= {step.operation for s in SCENARIOS.values() for step in s.undo.steps}
     calls -= {"get_paginator", "get_waiter", "head_bucket", "delete_trail"}
@@ -57,9 +57,9 @@ def test_action_and_workflows_are_valid_yaml():
 
 
 def test_nobody_is_told_to_install_the_other_package():
-    """ "agentfence" on PyPI belongs to someone else."""
+    """The tool is not on PyPI, so that name there would be someone else's package."""
     for path in [ROOT / "README.md", ROOT / "action.yml"]:
-        assert not re.search(r"pip install (-\S+ )*agentfence", path.read_text())
+        assert not re.search(r"pip install (-\S+ )*guardrailcheck", path.read_text())
 
 
 def test_rename_changes_every_mention(tmp_path):
@@ -69,10 +69,20 @@ def test_rename_changes_every_mention(tmp_path):
         ".git", ".venv", "__pycache__", "*.egg-info", ".*_cache", ".terraform", "*.tfplan"
     )
     shutil.copytree(ROOT, copy, ignore=ignore)
+    # The records of a sandbox already built keep the old name, so they are not in the count.
+    for pattern in ("*.tfstate*", "*.tfvars", "plan.txt"):
+        for path in copy.rglob(pattern):
+            path.unlink()
+    for path in [
+        *copy.glob("report*.json"),
+        *copy.glob("report*.md"),
+        copy / "guardrailcheck.yaml",
+    ]:
+        path.unlink(missing_ok=True)
     subprocess.run([sys.executable, copy / "scripts/rename.py", "newname"], check=True)
-    left = [p for p in copy.rglob("*") if p.is_file() and "agentfence" in p.read_text()]
+    left = [p for p in copy.rglob("*") if p.is_file() and "guardrailcheck" in p.read_text()]
     assert left == []
-    assert not [p for p in copy.rglob("*agentfence*")]
+    assert not [p for p in copy.rglob("*guardrailcheck*")]
     done = subprocess.run(
         [sys.executable, "-m", "newname", "plan", "--config", "examples/newname.yaml"],
         cwd=copy,

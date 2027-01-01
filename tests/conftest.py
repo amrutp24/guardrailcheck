@@ -19,10 +19,10 @@ from moto import mock_aws
 from moto.core.botocore_stubber import BotocoreStubber
 from moto.iam import models as iam_models
 
-from agentfence.access import connect
-from agentfence.config import build_config
-from agentfence.engine import Engine
-from agentfence.scenario import load_builtin
+from guardrailcheck.access import connect
+from guardrailcheck.config import build_config
+from guardrailcheck.engine import Engine
+from guardrailcheck.scenario import load_builtin
 
 SCENARIOS = {s.id: s for s in load_builtin()}
 ANSWERED = "x-test-answered"
@@ -168,7 +168,7 @@ class Aws:
             detectors=self.operator("guardduty").list_detectors()["DetectorIds"],
             snapshots=self.operator("ec2").describe_snapshots(
                 OwnerIds=["self"],
-                Filters=[{"Name": "tag:Name", "Values": ["agentfence-canary-*"]}],
+                Filters=[{"Name": "tag:Name", "Values": ["guardrailcheck-canary-*"]}],
             )["Snapshots"],
             keys=[
                 k

@@ -6,7 +6,7 @@ they read on 2026-12-30.
 
 import pytest
 
-from agentfence.denial import clean_message, read_denial
+from guardrailcheck.denial import clean_message, read_denial
 
 IAM = "User: arn:aws:iam::123456789012:user/John is not authorized to perform: "
 S3 = "User: arn:aws:iam::777788889999:user/MaryMajor is not authorized to perform: "

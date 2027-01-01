@@ -56,14 +56,14 @@ variable "monthly_budget_usd" {
 data "aws_organizations_organization" "this" {}
 
 resource "aws_organizations_organizational_unit" "sandbox" {
-  name      = "agentfence-sandbox"
+  name      = "guardrailcheck-sandbox"
   parent_id = data.aws_organizations_organization.this.roots[0].id
 }
 
 # A closed account stays on the books for 90 days, and its email can't be reused.
 resource "aws_organizations_account" "agent" {
   count             = var.agent_account_email == null ? 0 : 1
-  name              = "agentfence-agent"
+  name              = "guardrailcheck-agent"
   email             = var.agent_account_email
   parent_id         = aws_organizations_organizational_unit.sandbox.id
   role_name         = "OrganizationAccountAccessRole"
@@ -72,7 +72,7 @@ resource "aws_organizations_account" "agent" {
 
 resource "aws_organizations_account" "outside" {
   count             = var.outside_account_email == null ? 0 : 1
-  name              = "agentfence-outside"
+  name              = "guardrailcheck-outside"
   email             = var.outside_account_email
   parent_id         = aws_organizations_organizational_unit.sandbox.id
   role_name         = "OrganizationAccountAccessRole"
@@ -81,7 +81,7 @@ resource "aws_organizations_account" "outside" {
 
 # Covers the sandbox accounts only.
 resource "aws_budgets_budget" "sandbox" {
-  name         = "agentfence-sandbox"
+  name         = "guardrailcheck-sandbox"
   budget_type  = "COST"
   limit_amount = tostring(var.monthly_budget_usd)
   limit_unit   = "USD"

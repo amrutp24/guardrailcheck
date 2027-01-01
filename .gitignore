@@ -5,6 +5,9 @@ dist/
 .pytest_cache/
 .ruff_cache/
 # settings and run records hold your account IDs
+/guardrailcheck.yaml
+.guardrailcheck/
+# the same, from a sandbox built when the tool was called agentfence
 /agentfence.yaml
 .agentfence/
 # Terraform
