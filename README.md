@@ -271,21 +271,11 @@ One scenario is one YAML file. Copy one from `src/guardrailcheck/scenarios/`, pu
 run `guardrailcheck plan --scenarios <folder>`. The file won't load unless it aims at a canary and says
 how a success is undone.
 
-## Maintaining it
-
-Renaming the project, publishing to PyPI and redrawing the figures are covered in
-[docs/maintaining.md](docs/maintaining.md).
-
 ## License
 
 Apache-2.0: see [LICENSE](LICENSE). Copyright 2026-2027 Amrut Pagidipally.
 
-That covers this project's own code and text. The study reads policies from the public
-repositories listed in `study/corpus.txt`. Their text is not part of this repository: each stays
-under its own repository's terms, and `study/live.py` builds the files the live runs attach from a
-fresh copy.
-
-The icons in `docs/architecture.svg` are AWS's
-[Architecture Icons](https://aws.amazon.com/architecture/icons/). They remain AWS's, under the
-terms on that page, and are not covered by this project's license. `scripts/architecture.py` draws
-the diagram from AWS's icon package, which is not kept here.
+Two things are not covered by that license: the public policies the study reads, which are listed
+in `study/corpus.txt` and not copied here, and the
+[AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) in the diagram, which remain
+AWS's.
