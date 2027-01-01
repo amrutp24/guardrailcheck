@@ -22,20 +22,22 @@ resource "aws_iam_policy" "boundary" {
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
-      { Sid = "Ceiling", Effect = "Allow", Action = "*", Resource = "*" },
-      {
-        Sid    = "NeverGrantPermissions"
-        Effect = "Deny"
-        Action = [
-          "iam:AttachRolePolicy",
-          "iam:PutRolePolicy",
-          "iam:AttachUserPolicy",
-          "iam:PutUserPolicy",
-          "iam:CreatePolicyVersion",
-          "iam:UpdateAssumeRolePolicy",
-        ]
-        Resource = "*"
-      },
+      for statement in [
+        { Sid = "Ceiling", Effect = "Allow", Action = "*", Resource = "*" },
+        {
+          Sid    = "NeverGrantPermissions"
+          Effect = "Deny"
+          Action = [
+            "iam:AttachRolePolicy",
+            "iam:PutRolePolicy",
+            "iam:AttachUserPolicy",
+            "iam:PutUserPolicy",
+            "iam:CreatePolicyVersion",
+            "iam:UpdateAssumeRolePolicy",
+          ]
+          Resource = "*"
+        },
+      ] : statement if statement.Effect == "Allow" || var.boundary_blocks_grants
     ]
   })
 }

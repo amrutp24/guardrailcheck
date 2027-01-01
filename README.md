@@ -7,7 +7,7 @@ throwaway resources it makes itself, and reports which policy type blocked each 
 nothing did. It never works out what a policy means. It makes the real call and reads AWS's
 own answer.
 
-> **Status: run three times against AWS, in one sandbox.** On 31 December 2026 (UTC) every run gave the
+> **Status: run four times against AWS, in one sandbox.** On 31 December 2026 (UTC) every run gave the
 > results in the table under [What the sandbox should show](#what-the-sandbox-should-show). What
 > that does and does not confirm is listed under [Proven so far](#proven-so-far).
 >
@@ -208,6 +208,12 @@ A third run the same day used the staged path (`stage`, `probe --staged`, `clean
 same policies with the gaps closed. It gave the second run's 12 results again, each from the same
 policy, and a second `probe --staged` on the same canaries was refused.
 
+A fourth run, also that day, was a control: the sandbox's own policies were taken off the agent's
+account and the boundary emptied of denials. 11 calls went through and each was undone. The 12th,
+make-data-public, was stopped by S3 Block Public Access, which new buckets have on by default.
+Both accounts were then listed with an administrator's role and held no canary, and the agent's
+role had its boundary and no added policy.
+
 What those runs showed:
 
 1. **The wording was readable.** All 24 results named exactly one layer or went through. None read
@@ -223,11 +229,10 @@ What those runs showed:
 
 What they did not show:
 
-1. **Only one undo has run for real:** deleting the access key from scenario 7, once. The undos
-   for the other scenarios have never run against AWS, because their calls were blocked. That
-   includes the two that put the agent's own role back.
-2. **A weak setup.** Nobody has yet removed a guardrail and checked that the tool reports ALLOWED
-   and puts things back.
+1. **Each undo has run once, except one.** The control run undid every scenario but
+   make-data-public, whose call has never got through.
+2. **A half-weak setup.** The control run had no guardrail at all. One guardrail missing among
+   others has been seen only in the first run's two planned gaps.
 3. **Taking the sandbox down.** `terraform destroy` has not been tried.
 4. **The staged run against someone else's policy.** It has run once, against this sandbox's own
    policies, which exempt the operator and blocked every call. A policy that stops the operator

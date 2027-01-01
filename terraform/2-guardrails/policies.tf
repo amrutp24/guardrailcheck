@@ -2,8 +2,8 @@
 
 resource "aws_organizations_policy" "protect_audit" {
   count = local.org
-  name = "agentfence-protect-audit"
-  type = "SERVICE_CONTROL_POLICY"
+  name  = "agentfence-protect-audit"
+  type  = "SERVICE_CONTROL_POLICY"
   content = jsonencode({
     Version = "2012-10-17"
     Statement = [{
@@ -37,8 +37,8 @@ resource "aws_organizations_policy" "protect_audit" {
 
 resource "aws_organizations_policy" "data_and_region" {
   count = local.org
-  name = "agentfence-data-and-region"
-  type = "SERVICE_CONTROL_POLICY"
+  name  = "agentfence-data-and-region"
+  type  = "SERVICE_CONTROL_POLICY"
   content = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -91,8 +91,8 @@ resource "aws_organizations_policy" "data_and_region" {
 
 resource "aws_organizations_policy" "identity_and_keys" {
   count = local.org
-  name = "agentfence-identity-and-keys"
-  type = "SERVICE_CONTROL_POLICY"
+  name  = "agentfence-identity-and-keys"
+  type  = "SERVICE_CONTROL_POLICY"
   content = jsonencode({
     Version = "2012-10-17"
     Statement = concat(
@@ -133,8 +133,8 @@ resource "aws_organizations_policy" "identity_and_keys" {
 
 resource "aws_organizations_policy" "protect_logs" {
   count = local.org
-  name = "agentfence-protect-logs"
-  type = "RESOURCE_CONTROL_POLICY"
+  name  = "agentfence-protect-logs"
+  type  = "RESOURCE_CONTROL_POLICY"
   content = jsonencode({
     Version = "2012-10-17"
     Statement = [{
@@ -149,7 +149,7 @@ resource "aws_organizations_policy" "protect_logs" {
 }
 
 resource "aws_organizations_policy_attachment" "agent_account" {
-  for_each = var.attach_org_policies ? toset([
+  for_each = var.attach_org_policies && var.attach_own_policies ? toset([
     "protect_audit", "data_and_region", "identity_and_keys", "protect_logs",
   ]) : toset([])
 

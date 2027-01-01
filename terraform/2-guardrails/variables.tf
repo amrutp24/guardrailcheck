@@ -27,6 +27,26 @@ variable "attach_org_policies" {
   default     = true
 }
 
+variable "attach_own_policies" {
+  type        = bool
+  description = <<-EOT
+    Set to false to take this sandbox's three SCPs and its RCP off the agent's
+    account while keeping them, so that someone else's policy can be tested in
+    their place. See study/live/README.md.
+  EOT
+  default     = true
+}
+
+variable "boundary_blocks_grants" {
+  type        = bool
+  description = <<-EOT
+    Set to false to leave the agent's permissions boundary attached but empty of
+    denials, so that it does not answer for a policy under test. The agent can
+    then give itself more permissions unless that policy stops it.
+  EOT
+  default     = true
+}
+
 variable "access_role_name" {
   type        = string
   description = "The role the management account uses to enter a member account."

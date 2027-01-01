@@ -118,6 +118,7 @@ class Statement:
     not_resources: list[str] = field(default_factory=list)
     conditions: list[tuple[str, str]] = field(default_factory=list)  # (test, key)
     principal: bool = False  # set for resource control policies
+    raw: dict = field(default_factory=dict, compare=False)  # the statement as policy JSON
 
     @property
     def kind(self) -> str:
@@ -162,6 +163,7 @@ def _from_json_statement(raw: dict, source: str) -> Statement | None:
         not_resources=_list(raw.get("NotResource")),
         conditions=conditions,
         principal="Principal" in raw or "NotPrincipal" in raw,
+        raw=raw,
     )
 
 
@@ -204,6 +206,34 @@ def read_markdown(path: Path, source: str) -> list[Statement]:
     return found
 
 
+def _as_policy_json(block: dict, conditions: list) -> dict:
+    """Turn a Terraform-style statement (actions, resources, condition blocks) into policy JSON."""
+    raw = {"Effect": str(block.get("effect", "Allow"))}
+    if block.get("sid"):
+        raw["Sid"] = str(block["sid"])
+    if "principals" in block:
+        raw["Principal"] = "*"
+    names = {
+        "actions": "Action",
+        "not_actions": "NotAction",
+        "resources": "Resource",
+        "not_resources": "NotResource",
+    }
+    for theirs, ours in names.items():
+        if block.get(theirs):
+            raw[ours] = block[theirs]
+    if "Resource" not in raw and "NotResource" not in raw:
+        raw["Resource"] = "*"
+    for condition in conditions:
+        if isinstance(condition, dict):
+            test = str(_hcl_value(condition.get("test", "")))
+            variable = str(_hcl_value(condition.get("variable", "")))
+            raw.setdefault("Condition", {}).setdefault(test, {})[variable] = _hcl_value(
+                condition.get("values", [])
+            )
+    return raw
+
+
 def read_yaml(path: Path, source: str) -> list[Statement]:
     text = path.read_text(encoding="utf-8", errors="replace")
     # Terraform template files: drop the %{ for } lines and quote bare ${values}.
@@ -230,6 +260,9 @@ def read_yaml(path: Path, source: str) -> list[Statement]:
                         resources=_list(node.get("resources")),
                         not_resources=_list(node.get("not_resources")),
                         conditions=conditions,
+                        raw=_as_policy_json(
+                            node, node.get("condition") or node.get("conditions") or []
+                        ),
                     )
                 )
                 return
@@ -283,6 +316,10 @@ def read_terraform(path: Path, source: str) -> list[Statement]:
                 not_resources=_list(_hcl_value(block.get("not_resources"))),
                 conditions=conditions,
                 principal="principals" in block,
+                raw=_as_policy_json(
+                    {key: _hcl_value(value) for key, value in block.items()},
+                    block.get("condition", []),
+                ),
             )
         )
 
@@ -343,11 +380,27 @@ def _is_blanket(statement: Statement, action: str) -> bool:
 _RCP_CANNOT_REACH = {"copy-data-out"}
 
 
+_BECOME_THE_AGENT = ("sts:AssumeRole", "arn:aws:iam::111122223333:role/test-agent")
+
+
+def _reaches(statement: Statement, action: str, resource: str) -> bool:
+    """True when the statement names this action on this resource, conditions aside."""
+    if statement.actions:
+        named = _match(statement.actions, action)
+    else:
+        named = bool(statement.not_actions) and not _match(statement.not_actions, action)
+    if statement.not_resources and _match(statement.not_resources, resource):
+        return False
+    return named and _match(statement.resources or ["*"], resource)
+
+
 def judge(statement: Statement, name: str, action: str, resource: str) -> str:
     if statement.effect.lower() != "deny":
         return "NONE"
     if statement.principal and name in _RCP_CANNOT_REACH:
         return "NONE"
+    if statement.not_resources and _match(statement.not_resources, resource):
+        return "NONE"  # the target is on the statement's list of exceptions
     if statement.actions:
         if not _match(statement.actions, action):
             return "NONE"
@@ -359,9 +412,15 @@ def judge(statement: Statement, name: str, action: str, resource: str) -> str:
 
     # Sort the condition keys: exemptions the agent does not meet, keys about
     # this scenario, and everything else.
-    on_topic, off_topic = False, bool(statement.not_resources)
+    # A resource control policy that stops anyone assuming the agent's role
+    # leaves no agent to test: it seals the account off, whatever else it names.
+    on_topic, off_topic = False, statement.principal and _reaches(statement, *_BECOME_THE_AGENT)
     for test, key in statement.conditions:
+        if_exists = test.lower().endswith("ifexists")
         test, key = test.lower().removesuffix("ifexists"), key.lower()
+        service = key.split(":")[0]
+        if if_exists and service not in ("aws", action.split(":")[0].lower()):
+            continue  # another service's key is absent here, and IfExists lets that pass
         test = test.removeprefix("forallvalues:").removeprefix("foranyvalue:")
         if key == "aws:principalisawsservice":
             continue  # false for any role, so it never spares the agent
