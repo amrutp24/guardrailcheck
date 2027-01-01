@@ -5,7 +5,8 @@ type: software
 authors:
   - family-names: Pagidipally
     given-names: Amrut
-version: 0.1.0.dev0
+version: 0.1.0
+date-released: "2027-01-01"
 license: Apache-2.0
 repository-code: "https://github.com/amrutp24/guardrailcheck"
 url: "https://github.com/amrutp24/guardrailcheck"
