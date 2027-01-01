@@ -17,6 +17,8 @@ own answer.
 
 ## How it works
 
+![The tool signs in as the operator and as the agent. The agent's 12 calls pass four layers on the way to the canaries, and the tool reads AWS's answer.](docs/architecture.svg)
+
 Six parts run in order. Each one drives the next.
 
 1. **Settings** (`guardrailcheck.yaml`) name the agent's role and every account the tool may touch.
@@ -202,6 +204,16 @@ first by reading every policy, then by attaching three of the collections to the
 running the calls. No collection covers all 12, and the live runs matched the reading in every
 cell.
 
+| | |
+|---|---|
+| **17** collections read | **453** Deny statements in 224 files |
+| **75 of 204** collection-and-scenario pairs have any rule aimed at them | **38** of those deny the call outright |
+| **9 of 12** is the most any one collection covers | **4 of 12** is the median |
+| **0 of 17** deny making data public | **1 of 17** aims at copying data out |
+| **36 of 36** live results matched the prediction | in **3** collections, plus a control run |
+
+![A grid of 17 collections by 12 scenarios. Two columns are almost empty: copying data out and making data public.](study/figures/coverage.svg)
+
 ## Proven so far
 
 The tests use [moto](https://github.com/getmoto/moto), which stores resources but doesn't apply
@@ -274,3 +286,8 @@ That covers this project's own code and text. The study reads policies from the 
 repositories listed in `study/corpus.txt`. Their text is not part of this repository: each stays
 under its own repository's terms, and `study/live.py` builds the files the live runs attach from a
 fresh copy.
+
+The icons in `docs/architecture.svg` are AWS's
+[Architecture Icons](https://aws.amazon.com/architecture/icons/), used as AWS allows for
+architecture diagrams. They are not covered by this project's license. `scripts/architecture.py`
+draws the diagram from AWS's icon package, which is not kept here.

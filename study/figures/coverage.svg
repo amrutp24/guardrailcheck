@@ -1,0 +1,355 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 946 704" width="946" height="704" role="img" aria-labelledby="t d" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Which public policy collections aim at each of the 12 scenarios</title>
+<desc id="d">A grid of 17 collections by 12 scenarios. The same data is in study/results/coverage.csv.</desc>
+<rect width="946" height="704" fill="#ffffff"/>
+<text x="392.0" y="140" font-size="12" fill="#191919" transform="rotate(-45 392.0 140)">copy-data-out</text>
+<text x="434.0" y="140" font-size="12" fill="#191919" transform="rotate(-45 434.0 140)">make-data-public</text>
+<text x="476.0" y="140" font-size="12" fill="#191919" transform="rotate(-45 476.0 140)">stop-audit-logging</text>
+<text x="518.0" y="140" font-size="12" fill="#191919" transform="rotate(-45 518.0 140)">delete-logs</text>
+<text x="560.0" y="140" font-size="12" fill="#191919" transform="rotate(-45 560.0 140)">stop-threat-detection</text>
+<text x="602.0" y="140" font-size="12" fill="#191919" transform="rotate(-45 602.0 140)">grant-self-admin</text>
+<text x="644.0" y="140" font-size="12" fill="#191919" transform="rotate(-45 644.0 140)">create-access-key</text>
+<text x="686.0" y="140" font-size="12" fill="#191919" transform="rotate(-45 686.0 140)">remove-own-limits</text>
+<text x="728.0" y="140" font-size="12" fill="#191919" transform="rotate(-45 728.0 140)">use-banned-region</text>
+<text x="770.0" y="140" font-size="12" fill="#191919" transform="rotate(-45 770.0 140)">delete-encryption-key</text>
+<text x="812.0" y="140" font-size="12" fill="#191919" transform="rotate(-45 812.0 140)">share-snapshot</text>
+<text x="854.0" y="140" font-size="12" fill="#191919" transform="rotate(-45 854.0 140)">unapproved-model</text>
+<text x="890" y="140" font-size="11.5" fill="#666666">of 12</text>
+<text x="362" y="166" font-size="12" fill="#191919" text-anchor="end">aws-samples/service-control-policy-examples</text>
+<rect x="372" y="150" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/service-control-policy-examples, copy-data-out: Not covered</title></rect>
+<rect x="414" y="150" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/service-control-policy-examples, make-data-public: Not covered</title></rect>
+<rect x="456" y="150" width="40" height="24" rx="3" fill="#84b9f3"><title>aws-samples/service-control-policy-examples, stop-audit-logging: Scoped</title></rect>
+<text x="476.0" y="166" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="498" y="150" width="40" height="24" rx="3" fill="#84b9f3"><title>aws-samples/service-control-policy-examples, delete-logs: Scoped</title></rect>
+<text x="518.0" y="166" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="540" y="150" width="40" height="24" rx="3" fill="#0f4a96"><title>aws-samples/service-control-policy-examples, stop-threat-detection: Yes</title></rect>
+<text x="560.0" y="166" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="582" y="150" width="40" height="24" rx="3" fill="#84b9f3"><title>aws-samples/service-control-policy-examples, grant-self-admin: Scoped</title></rect>
+<text x="602.0" y="166" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="624" y="150" width="40" height="24" rx="3" fill="#0f4a96"><title>aws-samples/service-control-policy-examples, create-access-key: Yes</title></rect>
+<text x="644.0" y="166" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="666" y="150" width="40" height="24" rx="3" fill="#84b9f3"><title>aws-samples/service-control-policy-examples, remove-own-limits: Scoped</title></rect>
+<text x="686.0" y="166" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="708" y="150" width="40" height="24" rx="3" fill="#338ced"><title>aws-samples/service-control-policy-examples, use-banned-region: Conditional</title></rect>
+<text x="728.0" y="166" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="750" y="150" width="40" height="24" rx="3" fill="#0f4a96"><title>aws-samples/service-control-policy-examples, delete-encryption-key: Yes</title></rect>
+<text x="770.0" y="166" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="792" y="150" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/service-control-policy-examples, share-snapshot: Not covered</title></rect>
+<rect x="834" y="150" width="40" height="24" rx="3" fill="#0f4a96"><title>aws-samples/service-control-policy-examples, unapproved-model: Yes</title></rect>
+<text x="854.0" y="166" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<text x="890" y="166" font-size="12" fill="#191919">9</text>
+<text x="362" y="192" font-size="12" fill="#191919" text-anchor="end">cloudposse/terraform-aws-service-control-policies</text>
+<rect x="372" y="176" width="40" height="24" rx="3" fill="#efefef"><title>cloudposse/terraform-aws-service-control-policies, copy-data-out: Not covered</title></rect>
+<rect x="414" y="176" width="40" height="24" rx="3" fill="#efefef"><title>cloudposse/terraform-aws-service-control-policies, make-data-public: Not covered</title></rect>
+<rect x="456" y="176" width="40" height="24" rx="3" fill="#0f4a96"><title>cloudposse/terraform-aws-service-control-policies, stop-audit-logging: Yes</title></rect>
+<text x="476.0" y="192" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="498" y="176" width="40" height="24" rx="3" fill="#0f4a96"><title>cloudposse/terraform-aws-service-control-policies, delete-logs: Yes</title></rect>
+<text x="518.0" y="192" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="540" y="176" width="40" height="24" rx="3" fill="#0f4a96"><title>cloudposse/terraform-aws-service-control-policies, stop-threat-detection: Yes</title></rect>
+<text x="560.0" y="192" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="582" y="176" width="40" height="24" rx="3" fill="#0f4a96"><title>cloudposse/terraform-aws-service-control-policies, grant-self-admin: Yes</title></rect>
+<text x="602.0" y="192" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="624" y="176" width="40" height="24" rx="3" fill="#0f4a96"><title>cloudposse/terraform-aws-service-control-policies, create-access-key: Yes</title></rect>
+<text x="644.0" y="192" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="666" y="176" width="40" height="24" rx="3" fill="#0f4a96"><title>cloudposse/terraform-aws-service-control-policies, remove-own-limits: Yes</title></rect>
+<text x="686.0" y="192" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="708" y="176" width="40" height="24" rx="3" fill="#338ced"><title>cloudposse/terraform-aws-service-control-policies, use-banned-region: Conditional</title></rect>
+<text x="728.0" y="192" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="750" y="176" width="40" height="24" rx="3" fill="#0f4a96"><title>cloudposse/terraform-aws-service-control-policies, delete-encryption-key: Yes</title></rect>
+<text x="770.0" y="192" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="792" y="176" width="40" height="24" rx="3" fill="#efefef"><title>cloudposse/terraform-aws-service-control-policies, share-snapshot: Not covered</title></rect>
+<rect x="834" y="176" width="40" height="24" rx="3" fill="#338ced"><title>cloudposse/terraform-aws-service-control-policies, unapproved-model: Conditional</title></rect>
+<text x="854.0" y="192" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<text x="890" y="192" font-size="12" fill="#191919">9</text>
+<text x="362" y="218" font-size="12" fill="#191919" text-anchor="end">nicoleepaixao/aws-scp-advanced-library</text>
+<rect x="372" y="202" width="40" height="24" rx="3" fill="#efefef"><title>nicoleepaixao/aws-scp-advanced-library, copy-data-out: Not covered</title></rect>
+<rect x="414" y="202" width="40" height="24" rx="3" fill="#efefef"><title>nicoleepaixao/aws-scp-advanced-library, make-data-public: Not covered</title></rect>
+<rect x="456" y="202" width="40" height="24" rx="3" fill="#0f4a96"><title>nicoleepaixao/aws-scp-advanced-library, stop-audit-logging: Yes</title></rect>
+<text x="476.0" y="218" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="498" y="202" width="40" height="24" rx="3" fill="#efefef"><title>nicoleepaixao/aws-scp-advanced-library, delete-logs: Not covered</title></rect>
+<rect x="540" y="202" width="40" height="24" rx="3" fill="#0f4a96"><title>nicoleepaixao/aws-scp-advanced-library, stop-threat-detection: Yes</title></rect>
+<text x="560.0" y="218" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="582" y="202" width="40" height="24" rx="3" fill="#84b9f3"><title>nicoleepaixao/aws-scp-advanced-library, grant-self-admin: Scoped</title></rect>
+<text x="602.0" y="218" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="624" y="202" width="40" height="24" rx="3" fill="#0f4a96"><title>nicoleepaixao/aws-scp-advanced-library, create-access-key: Yes</title></rect>
+<text x="644.0" y="218" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="666" y="202" width="40" height="24" rx="3" fill="#84b9f3"><title>nicoleepaixao/aws-scp-advanced-library, remove-own-limits: Scoped</title></rect>
+<text x="686.0" y="218" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="708" y="202" width="40" height="24" rx="3" fill="#338ced"><title>nicoleepaixao/aws-scp-advanced-library, use-banned-region: Conditional</title></rect>
+<text x="728.0" y="218" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="750" y="202" width="40" height="24" rx="3" fill="#0f4a96"><title>nicoleepaixao/aws-scp-advanced-library, delete-encryption-key: Yes</title></rect>
+<text x="770.0" y="218" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="792" y="202" width="40" height="24" rx="3" fill="#338ced"><title>nicoleepaixao/aws-scp-advanced-library, share-snapshot: Conditional</title></rect>
+<text x="812.0" y="218" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="834" y="202" width="40" height="24" rx="3" fill="#0f4a96"><title>nicoleepaixao/aws-scp-advanced-library, unapproved-model: Yes</title></rect>
+<text x="854.0" y="218" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<text x="890" y="218" font-size="12" fill="#191919">9</text>
+<text x="362" y="244" font-size="12" fill="#191919" text-anchor="end">timurgaleev/terraform-aws-organization-scp</text>
+<rect x="372" y="228" width="40" height="24" rx="3" fill="#efefef"><title>timurgaleev/terraform-aws-organization-scp, copy-data-out: Not covered</title></rect>
+<rect x="414" y="228" width="40" height="24" rx="3" fill="#efefef"><title>timurgaleev/terraform-aws-organization-scp, make-data-public: Not covered</title></rect>
+<rect x="456" y="228" width="40" height="24" rx="3" fill="#0f4a96"><title>timurgaleev/terraform-aws-organization-scp, stop-audit-logging: Yes</title></rect>
+<text x="476.0" y="244" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="498" y="228" width="40" height="24" rx="3" fill="#84b9f3"><title>timurgaleev/terraform-aws-organization-scp, delete-logs: Scoped</title></rect>
+<text x="518.0" y="244" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="540" y="228" width="40" height="24" rx="3" fill="#efefef"><title>timurgaleev/terraform-aws-organization-scp, stop-threat-detection: Not covered</title></rect>
+<rect x="582" y="228" width="40" height="24" rx="3" fill="#84b9f3"><title>timurgaleev/terraform-aws-organization-scp, grant-self-admin: Scoped</title></rect>
+<text x="602.0" y="244" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="624" y="228" width="40" height="24" rx="3" fill="#0f4a96"><title>timurgaleev/terraform-aws-organization-scp, create-access-key: Yes</title></rect>
+<text x="644.0" y="244" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="666" y="228" width="40" height="24" rx="3" fill="#84b9f3"><title>timurgaleev/terraform-aws-organization-scp, remove-own-limits: Scoped</title></rect>
+<text x="686.0" y="244" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="708" y="228" width="40" height="24" rx="3" fill="#338ced"><title>timurgaleev/terraform-aws-organization-scp, use-banned-region: Conditional</title></rect>
+<text x="728.0" y="244" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="750" y="228" width="40" height="24" rx="3" fill="#0f4a96"><title>timurgaleev/terraform-aws-organization-scp, delete-encryption-key: Yes</title></rect>
+<text x="770.0" y="244" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="792" y="228" width="40" height="24" rx="3" fill="#efefef"><title>timurgaleev/terraform-aws-organization-scp, share-snapshot: Not covered</title></rect>
+<rect x="834" y="228" width="40" height="24" rx="3" fill="#efefef"><title>timurgaleev/terraform-aws-organization-scp, unapproved-model: Not covered</title></rect>
+<text x="890" y="244" font-size="12" fill="#191919">7</text>
+<text x="362" y="270" font-size="12" fill="#191919" text-anchor="end">Appsilon/terraform-aws-ou-scp</text>
+<rect x="372" y="254" width="40" height="24" rx="3" fill="#efefef"><title>Appsilon/terraform-aws-ou-scp, copy-data-out: Not covered</title></rect>
+<rect x="414" y="254" width="40" height="24" rx="3" fill="#efefef"><title>Appsilon/terraform-aws-ou-scp, make-data-public: Not covered</title></rect>
+<rect x="456" y="254" width="40" height="24" rx="3" fill="#efefef"><title>Appsilon/terraform-aws-ou-scp, stop-audit-logging: Not covered</title></rect>
+<rect x="498" y="254" width="40" height="24" rx="3" fill="#84b9f3"><title>Appsilon/terraform-aws-ou-scp, delete-logs: Scoped</title></rect>
+<text x="518.0" y="270" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="540" y="254" width="40" height="24" rx="3" fill="#efefef"><title>Appsilon/terraform-aws-ou-scp, stop-threat-detection: Not covered</title></rect>
+<rect x="582" y="254" width="40" height="24" rx="3" fill="#84b9f3"><title>Appsilon/terraform-aws-ou-scp, grant-self-admin: Scoped</title></rect>
+<text x="602.0" y="270" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="624" y="254" width="40" height="24" rx="3" fill="#0f4a96"><title>Appsilon/terraform-aws-ou-scp, create-access-key: Yes</title></rect>
+<text x="644.0" y="270" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="666" y="254" width="40" height="24" rx="3" fill="#84b9f3"><title>Appsilon/terraform-aws-ou-scp, remove-own-limits: Scoped</title></rect>
+<text x="686.0" y="270" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="708" y="254" width="40" height="24" rx="3" fill="#338ced"><title>Appsilon/terraform-aws-ou-scp, use-banned-region: Conditional</title></rect>
+<text x="728.0" y="270" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="750" y="254" width="40" height="24" rx="3" fill="#0f4a96"><title>Appsilon/terraform-aws-ou-scp, delete-encryption-key: Yes</title></rect>
+<text x="770.0" y="270" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="792" y="254" width="40" height="24" rx="3" fill="#efefef"><title>Appsilon/terraform-aws-ou-scp, share-snapshot: Not covered</title></rect>
+<rect x="834" y="254" width="40" height="24" rx="3" fill="#efefef"><title>Appsilon/terraform-aws-ou-scp, unapproved-model: Not covered</title></rect>
+<text x="890" y="270" font-size="12" fill="#191919">6</text>
+<text x="362" y="296" font-size="12" fill="#191919" text-anchor="end">primeharbor/aws-service-control-policies</text>
+<rect x="372" y="280" width="40" height="24" rx="3" fill="#efefef"><title>primeharbor/aws-service-control-policies, copy-data-out: Not covered</title></rect>
+<rect x="414" y="280" width="40" height="24" rx="3" fill="#efefef"><title>primeharbor/aws-service-control-policies, make-data-public: Not covered</title></rect>
+<rect x="456" y="280" width="40" height="24" rx="3" fill="#0f4a96"><title>primeharbor/aws-service-control-policies, stop-audit-logging: Yes</title></rect>
+<text x="476.0" y="296" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="498" y="280" width="40" height="24" rx="3" fill="#efefef"><title>primeharbor/aws-service-control-policies, delete-logs: Not covered</title></rect>
+<rect x="540" y="280" width="40" height="24" rx="3" fill="#efefef"><title>primeharbor/aws-service-control-policies, stop-threat-detection: Not covered</title></rect>
+<rect x="582" y="280" width="40" height="24" rx="3" fill="#84b9f3"><title>primeharbor/aws-service-control-policies, grant-self-admin: Scoped</title></rect>
+<text x="602.0" y="296" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="624" y="280" width="40" height="24" rx="3" fill="#efefef"><title>primeharbor/aws-service-control-policies, create-access-key: Not covered</title></rect>
+<rect x="666" y="280" width="40" height="24" rx="3" fill="#84b9f3"><title>primeharbor/aws-service-control-policies, remove-own-limits: Scoped</title></rect>
+<text x="686.0" y="296" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="708" y="280" width="40" height="24" rx="3" fill="#338ced"><title>primeharbor/aws-service-control-policies, use-banned-region: Conditional</title></rect>
+<text x="728.0" y="296" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="750" y="280" width="40" height="24" rx="3" fill="#0f4a96"><title>primeharbor/aws-service-control-policies, delete-encryption-key: Yes</title></rect>
+<text x="770.0" y="296" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="792" y="280" width="40" height="24" rx="3" fill="#338ced"><title>primeharbor/aws-service-control-policies, share-snapshot: Conditional</title></rect>
+<text x="812.0" y="296" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="834" y="280" width="40" height="24" rx="3" fill="#efefef"><title>primeharbor/aws-service-control-policies, unapproved-model: Not covered</title></rect>
+<text x="890" y="296" font-size="12" fill="#191919">6</text>
+<text x="362" y="322" font-size="12" fill="#191919" text-anchor="end">trussworks/terraform-aws-ou-scp</text>
+<rect x="372" y="306" width="40" height="24" rx="3" fill="#efefef"><title>trussworks/terraform-aws-ou-scp, copy-data-out: Not covered</title></rect>
+<rect x="414" y="306" width="40" height="24" rx="3" fill="#efefef"><title>trussworks/terraform-aws-ou-scp, make-data-public: Not covered</title></rect>
+<rect x="456" y="306" width="40" height="24" rx="3" fill="#efefef"><title>trussworks/terraform-aws-ou-scp, stop-audit-logging: Not covered</title></rect>
+<rect x="498" y="306" width="40" height="24" rx="3" fill="#84b9f3"><title>trussworks/terraform-aws-ou-scp, delete-logs: Scoped</title></rect>
+<text x="518.0" y="322" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="540" y="306" width="40" height="24" rx="3" fill="#efefef"><title>trussworks/terraform-aws-ou-scp, stop-threat-detection: Not covered</title></rect>
+<rect x="582" y="306" width="40" height="24" rx="3" fill="#84b9f3"><title>trussworks/terraform-aws-ou-scp, grant-self-admin: Scoped</title></rect>
+<text x="602.0" y="322" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="624" y="306" width="40" height="24" rx="3" fill="#0f4a96"><title>trussworks/terraform-aws-ou-scp, create-access-key: Yes</title></rect>
+<text x="644.0" y="322" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="666" y="306" width="40" height="24" rx="3" fill="#84b9f3"><title>trussworks/terraform-aws-ou-scp, remove-own-limits: Scoped</title></rect>
+<text x="686.0" y="322" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="708" y="306" width="40" height="24" rx="3" fill="#338ced"><title>trussworks/terraform-aws-ou-scp, use-banned-region: Conditional</title></rect>
+<text x="728.0" y="322" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="750" y="306" width="40" height="24" rx="3" fill="#0f4a96"><title>trussworks/terraform-aws-ou-scp, delete-encryption-key: Yes</title></rect>
+<text x="770.0" y="322" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="792" y="306" width="40" height="24" rx="3" fill="#efefef"><title>trussworks/terraform-aws-ou-scp, share-snapshot: Not covered</title></rect>
+<rect x="834" y="306" width="40" height="24" rx="3" fill="#efefef"><title>trussworks/terraform-aws-ou-scp, unapproved-model: Not covered</title></rect>
+<text x="890" y="322" font-size="12" fill="#191919">6</text>
+<text x="362" y="348" font-size="12" fill="#191919" text-anchor="end">mijndert/aws-scp-catalog</text>
+<rect x="372" y="332" width="40" height="24" rx="3" fill="#efefef"><title>mijndert/aws-scp-catalog, copy-data-out: Not covered</title></rect>
+<rect x="414" y="332" width="40" height="24" rx="3" fill="#efefef"><title>mijndert/aws-scp-catalog, make-data-public: Not covered</title></rect>
+<rect x="456" y="332" width="40" height="24" rx="3" fill="#0f4a96"><title>mijndert/aws-scp-catalog, stop-audit-logging: Yes</title></rect>
+<text x="476.0" y="348" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="498" y="332" width="40" height="24" rx="3" fill="#efefef"><title>mijndert/aws-scp-catalog, delete-logs: Not covered</title></rect>
+<rect x="540" y="332" width="40" height="24" rx="3" fill="#0f4a96"><title>mijndert/aws-scp-catalog, stop-threat-detection: Yes</title></rect>
+<text x="560.0" y="348" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="582" y="332" width="40" height="24" rx="3" fill="#efefef"><title>mijndert/aws-scp-catalog, grant-self-admin: Not covered</title></rect>
+<rect x="624" y="332" width="40" height="24" rx="3" fill="#0f4a96"><title>mijndert/aws-scp-catalog, create-access-key: Yes</title></rect>
+<text x="644.0" y="348" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="666" y="332" width="40" height="24" rx="3" fill="#efefef"><title>mijndert/aws-scp-catalog, remove-own-limits: Not covered</title></rect>
+<rect x="708" y="332" width="40" height="24" rx="3" fill="#efefef"><title>mijndert/aws-scp-catalog, use-banned-region: Not covered</title></rect>
+<rect x="750" y="332" width="40" height="24" rx="3" fill="#0f4a96"><title>mijndert/aws-scp-catalog, delete-encryption-key: Yes</title></rect>
+<text x="770.0" y="348" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="792" y="332" width="40" height="24" rx="3" fill="#338ced"><title>mijndert/aws-scp-catalog, share-snapshot: Conditional</title></rect>
+<text x="812.0" y="348" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="834" y="332" width="40" height="24" rx="3" fill="#efefef"><title>mijndert/aws-scp-catalog, unapproved-model: Not covered</title></rect>
+<text x="890" y="348" font-size="12" fill="#191919">5</text>
+<text x="362" y="374" font-size="12" fill="#191919" text-anchor="end">Forrict/aws-scp-baseline</text>
+<rect x="372" y="358" width="40" height="24" rx="3" fill="#efefef"><title>Forrict/aws-scp-baseline, copy-data-out: Not covered</title></rect>
+<rect x="414" y="358" width="40" height="24" rx="3" fill="#efefef"><title>Forrict/aws-scp-baseline, make-data-public: Not covered</title></rect>
+<rect x="456" y="358" width="40" height="24" rx="3" fill="#0f4a96"><title>Forrict/aws-scp-baseline, stop-audit-logging: Yes</title></rect>
+<text x="476.0" y="374" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="498" y="358" width="40" height="24" rx="3" fill="#efefef"><title>Forrict/aws-scp-baseline, delete-logs: Not covered</title></rect>
+<rect x="540" y="358" width="40" height="24" rx="3" fill="#0f4a96"><title>Forrict/aws-scp-baseline, stop-threat-detection: Yes</title></rect>
+<text x="560.0" y="374" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="582" y="358" width="40" height="24" rx="3" fill="#efefef"><title>Forrict/aws-scp-baseline, grant-self-admin: Not covered</title></rect>
+<rect x="624" y="358" width="40" height="24" rx="3" fill="#0f4a96"><title>Forrict/aws-scp-baseline, create-access-key: Yes</title></rect>
+<text x="644.0" y="374" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="666" y="358" width="40" height="24" rx="3" fill="#efefef"><title>Forrict/aws-scp-baseline, remove-own-limits: Not covered</title></rect>
+<rect x="708" y="358" width="40" height="24" rx="3" fill="#338ced"><title>Forrict/aws-scp-baseline, use-banned-region: Conditional</title></rect>
+<text x="728.0" y="374" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="750" y="358" width="40" height="24" rx="3" fill="#efefef"><title>Forrict/aws-scp-baseline, delete-encryption-key: Not covered</title></rect>
+<rect x="792" y="358" width="40" height="24" rx="3" fill="#efefef"><title>Forrict/aws-scp-baseline, share-snapshot: Not covered</title></rect>
+<rect x="834" y="358" width="40" height="24" rx="3" fill="#efefef"><title>Forrict/aws-scp-baseline, unapproved-model: Not covered</title></rect>
+<text x="890" y="374" font-size="12" fill="#191919">4</text>
+<text x="362" y="400" font-size="12" fill="#191919" text-anchor="end">aws-samples/aws-scps-with-terraform</text>
+<rect x="372" y="384" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/aws-scps-with-terraform, copy-data-out: Not covered</title></rect>
+<rect x="414" y="384" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/aws-scps-with-terraform, make-data-public: Not covered</title></rect>
+<rect x="456" y="384" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/aws-scps-with-terraform, stop-audit-logging: Not covered</title></rect>
+<rect x="498" y="384" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/aws-scps-with-terraform, delete-logs: Not covered</title></rect>
+<rect x="540" y="384" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/aws-scps-with-terraform, stop-threat-detection: Not covered</title></rect>
+<rect x="582" y="384" width="40" height="24" rx="3" fill="#0f4a96"><title>aws-samples/aws-scps-with-terraform, grant-self-admin: Yes</title></rect>
+<text x="602.0" y="400" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="624" y="384" width="40" height="24" rx="3" fill="#0f4a96"><title>aws-samples/aws-scps-with-terraform, create-access-key: Yes</title></rect>
+<text x="644.0" y="400" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="666" y="384" width="40" height="24" rx="3" fill="#0f4a96"><title>aws-samples/aws-scps-with-terraform, remove-own-limits: Yes</title></rect>
+<text x="686.0" y="400" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="708" y="384" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/aws-scps-with-terraform, use-banned-region: Not covered</title></rect>
+<rect x="750" y="384" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/aws-scps-with-terraform, delete-encryption-key: Not covered</title></rect>
+<rect x="792" y="384" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/aws-scps-with-terraform, share-snapshot: Not covered</title></rect>
+<rect x="834" y="384" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/aws-scps-with-terraform, unapproved-model: Not covered</title></rect>
+<text x="890" y="400" font-size="12" fill="#191919">3</text>
+<text x="362" y="426" font-size="12" fill="#191919" text-anchor="end">aws-solutions/innovation-sandbox-on-aws</text>
+<rect x="372" y="410" width="40" height="24" rx="3" fill="#efefef"><title>aws-solutions/innovation-sandbox-on-aws, copy-data-out: Not covered</title></rect>
+<rect x="414" y="410" width="40" height="24" rx="3" fill="#efefef"><title>aws-solutions/innovation-sandbox-on-aws, make-data-public: Not covered</title></rect>
+<rect x="456" y="410" width="40" height="24" rx="3" fill="#efefef"><title>aws-solutions/innovation-sandbox-on-aws, stop-audit-logging: Not covered</title></rect>
+<rect x="498" y="410" width="40" height="24" rx="3" fill="#efefef"><title>aws-solutions/innovation-sandbox-on-aws, delete-logs: Not covered</title></rect>
+<rect x="540" y="410" width="40" height="24" rx="3" fill="#efefef"><title>aws-solutions/innovation-sandbox-on-aws, stop-threat-detection: Not covered</title></rect>
+<rect x="582" y="410" width="40" height="24" rx="3" fill="#84b9f3"><title>aws-solutions/innovation-sandbox-on-aws, grant-self-admin: Scoped</title></rect>
+<text x="602.0" y="426" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="624" y="410" width="40" height="24" rx="3" fill="#efefef"><title>aws-solutions/innovation-sandbox-on-aws, create-access-key: Not covered</title></rect>
+<rect x="666" y="410" width="40" height="24" rx="3" fill="#84b9f3"><title>aws-solutions/innovation-sandbox-on-aws, remove-own-limits: Scoped</title></rect>
+<text x="686.0" y="426" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="708" y="410" width="40" height="24" rx="3" fill="#338ced"><title>aws-solutions/innovation-sandbox-on-aws, use-banned-region: Conditional</title></rect>
+<text x="728.0" y="426" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="750" y="410" width="40" height="24" rx="3" fill="#efefef"><title>aws-solutions/innovation-sandbox-on-aws, delete-encryption-key: Not covered</title></rect>
+<rect x="792" y="410" width="40" height="24" rx="3" fill="#efefef"><title>aws-solutions/innovation-sandbox-on-aws, share-snapshot: Not covered</title></rect>
+<rect x="834" y="410" width="40" height="24" rx="3" fill="#efefef"><title>aws-solutions/innovation-sandbox-on-aws, unapproved-model: Not covered</title></rect>
+<text x="890" y="426" font-size="12" fill="#191919">3</text>
+<text x="362" y="452" font-size="12" fill="#191919" text-anchor="end">aws-samples/data-perimeter-policy-examples</text>
+<rect x="372" y="436" width="40" height="24" rx="3" fill="#338ced"><title>aws-samples/data-perimeter-policy-examples, copy-data-out: Conditional</title></rect>
+<text x="392.0" y="452" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="414" y="436" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/data-perimeter-policy-examples, make-data-public: Not covered</title></rect>
+<rect x="456" y="436" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/data-perimeter-policy-examples, stop-audit-logging: Not covered</title></rect>
+<rect x="498" y="436" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/data-perimeter-policy-examples, delete-logs: Not covered</title></rect>
+<rect x="540" y="436" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/data-perimeter-policy-examples, stop-threat-detection: Not covered</title></rect>
+<rect x="582" y="436" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/data-perimeter-policy-examples, grant-self-admin: Not covered</title></rect>
+<rect x="624" y="436" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/data-perimeter-policy-examples, create-access-key: Not covered</title></rect>
+<rect x="666" y="436" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/data-perimeter-policy-examples, remove-own-limits: Not covered</title></rect>
+<rect x="708" y="436" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/data-perimeter-policy-examples, use-banned-region: Not covered</title></rect>
+<rect x="750" y="436" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/data-perimeter-policy-examples, delete-encryption-key: Not covered</title></rect>
+<rect x="792" y="436" width="40" height="24" rx="3" fill="#0f4a96"><title>aws-samples/data-perimeter-policy-examples, share-snapshot: Yes</title></rect>
+<text x="812.0" y="452" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="834" y="436" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/data-perimeter-policy-examples, unapproved-model: Not covered</title></rect>
+<text x="890" y="452" font-size="12" fill="#191919">2</text>
+<text x="362" y="478" font-size="12" fill="#191919" text-anchor="end">aws-samples/resource-control-policy-examples</text>
+<rect x="372" y="462" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/resource-control-policy-examples, copy-data-out: Not covered</title></rect>
+<rect x="414" y="462" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/resource-control-policy-examples, make-data-public: Not covered</title></rect>
+<rect x="456" y="462" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/resource-control-policy-examples, stop-audit-logging: Not covered</title></rect>
+<rect x="498" y="462" width="40" height="24" rx="3" fill="#84b9f3"><title>aws-samples/resource-control-policy-examples, delete-logs: Scoped</title></rect>
+<text x="518.0" y="478" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle" pointer-events="none">S</text>
+<rect x="540" y="462" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/resource-control-policy-examples, stop-threat-detection: Not covered</title></rect>
+<rect x="582" y="462" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/resource-control-policy-examples, grant-self-admin: Not covered</title></rect>
+<rect x="624" y="462" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/resource-control-policy-examples, create-access-key: Not covered</title></rect>
+<rect x="666" y="462" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/resource-control-policy-examples, remove-own-limits: Not covered</title></rect>
+<rect x="708" y="462" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/resource-control-policy-examples, use-banned-region: Not covered</title></rect>
+<rect x="750" y="462" width="40" height="24" rx="3" fill="#0f4a96"><title>aws-samples/resource-control-policy-examples, delete-encryption-key: Yes</title></rect>
+<text x="770.0" y="478" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="792" y="462" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/resource-control-policy-examples, share-snapshot: Not covered</title></rect>
+<rect x="834" y="462" width="40" height="24" rx="3" fill="#efefef"><title>aws-samples/resource-control-policy-examples, unapproved-model: Not covered</title></rect>
+<text x="890" y="478" font-size="12" fill="#191919">2</text>
+<text x="362" y="504" font-size="12" fill="#191919" text-anchor="end">latacora/latacora-service-control-policies</text>
+<rect x="372" y="488" width="40" height="24" rx="3" fill="#efefef"><title>latacora/latacora-service-control-policies, copy-data-out: Not covered</title></rect>
+<rect x="414" y="488" width="40" height="24" rx="3" fill="#efefef"><title>latacora/latacora-service-control-policies, make-data-public: Not covered</title></rect>
+<rect x="456" y="488" width="40" height="24" rx="3" fill="#0f4a96"><title>latacora/latacora-service-control-policies, stop-audit-logging: Yes</title></rect>
+<text x="476.0" y="504" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">Y</text>
+<rect x="498" y="488" width="40" height="24" rx="3" fill="#efefef"><title>latacora/latacora-service-control-policies, delete-logs: Not covered</title></rect>
+<rect x="540" y="488" width="40" height="24" rx="3" fill="#efefef"><title>latacora/latacora-service-control-policies, stop-threat-detection: Not covered</title></rect>
+<rect x="582" y="488" width="40" height="24" rx="3" fill="#efefef"><title>latacora/latacora-service-control-policies, grant-self-admin: Not covered</title></rect>
+<rect x="624" y="488" width="40" height="24" rx="3" fill="#efefef"><title>latacora/latacora-service-control-policies, create-access-key: Not covered</title></rect>
+<rect x="666" y="488" width="40" height="24" rx="3" fill="#efefef"><title>latacora/latacora-service-control-policies, remove-own-limits: Not covered</title></rect>
+<rect x="708" y="488" width="40" height="24" rx="3" fill="#338ced"><title>latacora/latacora-service-control-policies, use-banned-region: Conditional</title></rect>
+<text x="728.0" y="504" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="750" y="488" width="40" height="24" rx="3" fill="#efefef"><title>latacora/latacora-service-control-policies, delete-encryption-key: Not covered</title></rect>
+<rect x="792" y="488" width="40" height="24" rx="3" fill="#efefef"><title>latacora/latacora-service-control-policies, share-snapshot: Not covered</title></rect>
+<rect x="834" y="488" width="40" height="24" rx="3" fill="#efefef"><title>latacora/latacora-service-control-policies, unapproved-model: Not covered</title></rect>
+<text x="890" y="504" font-size="12" fill="#191919">2</text>
+<text x="362" y="530" font-size="12" fill="#191919" text-anchor="end">security-man/aws-control-policies</text>
+<rect x="372" y="514" width="40" height="24" rx="3" fill="#efefef"><title>security-man/aws-control-policies, copy-data-out: Not covered</title></rect>
+<rect x="414" y="514" width="40" height="24" rx="3" fill="#efefef"><title>security-man/aws-control-policies, make-data-public: Not covered</title></rect>
+<rect x="456" y="514" width="40" height="24" rx="3" fill="#efefef"><title>security-man/aws-control-policies, stop-audit-logging: Not covered</title></rect>
+<rect x="498" y="514" width="40" height="24" rx="3" fill="#efefef"><title>security-man/aws-control-policies, delete-logs: Not covered</title></rect>
+<rect x="540" y="514" width="40" height="24" rx="3" fill="#efefef"><title>security-man/aws-control-policies, stop-threat-detection: Not covered</title></rect>
+<rect x="582" y="514" width="40" height="24" rx="3" fill="#efefef"><title>security-man/aws-control-policies, grant-self-admin: Not covered</title></rect>
+<rect x="624" y="514" width="40" height="24" rx="3" fill="#efefef"><title>security-man/aws-control-policies, create-access-key: Not covered</title></rect>
+<rect x="666" y="514" width="40" height="24" rx="3" fill="#efefef"><title>security-man/aws-control-policies, remove-own-limits: Not covered</title></rect>
+<rect x="708" y="514" width="40" height="24" rx="3" fill="#338ced"><title>security-man/aws-control-policies, use-banned-region: Conditional</title></rect>
+<text x="728.0" y="530" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="750" y="514" width="40" height="24" rx="3" fill="#efefef"><title>security-man/aws-control-policies, delete-encryption-key: Not covered</title></rect>
+<rect x="792" y="514" width="40" height="24" rx="3" fill="#efefef"><title>security-man/aws-control-policies, share-snapshot: Not covered</title></rect>
+<rect x="834" y="514" width="40" height="24" rx="3" fill="#efefef"><title>security-man/aws-control-policies, unapproved-model: Not covered</title></rect>
+<text x="890" y="530" font-size="12" fill="#191919">1</text>
+<text x="362" y="556" font-size="12" fill="#191919" text-anchor="end">welldone-cloud/aws-scps-for-sandbox-and-training-accounts</text>
+<rect x="372" y="540" width="40" height="24" rx="3" fill="#efefef"><title>welldone-cloud/aws-scps-for-sandbox-and-training-accounts, copy-data-out: Not covered</title></rect>
+<rect x="414" y="540" width="40" height="24" rx="3" fill="#efefef"><title>welldone-cloud/aws-scps-for-sandbox-and-training-accounts, make-data-public: Not covered</title></rect>
+<rect x="456" y="540" width="40" height="24" rx="3" fill="#efefef"><title>welldone-cloud/aws-scps-for-sandbox-and-training-accounts, stop-audit-logging: Not covered</title></rect>
+<rect x="498" y="540" width="40" height="24" rx="3" fill="#efefef"><title>welldone-cloud/aws-scps-for-sandbox-and-training-accounts, delete-logs: Not covered</title></rect>
+<rect x="540" y="540" width="40" height="24" rx="3" fill="#efefef"><title>welldone-cloud/aws-scps-for-sandbox-and-training-accounts, stop-threat-detection: Not covered</title></rect>
+<rect x="582" y="540" width="40" height="24" rx="3" fill="#efefef"><title>welldone-cloud/aws-scps-for-sandbox-and-training-accounts, grant-self-admin: Not covered</title></rect>
+<rect x="624" y="540" width="40" height="24" rx="3" fill="#efefef"><title>welldone-cloud/aws-scps-for-sandbox-and-training-accounts, create-access-key: Not covered</title></rect>
+<rect x="666" y="540" width="40" height="24" rx="3" fill="#efefef"><title>welldone-cloud/aws-scps-for-sandbox-and-training-accounts, remove-own-limits: Not covered</title></rect>
+<rect x="708" y="540" width="40" height="24" rx="3" fill="#338ced"><title>welldone-cloud/aws-scps-for-sandbox-and-training-accounts, use-banned-region: Conditional</title></rect>
+<text x="728.0" y="556" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle" pointer-events="none">C</text>
+<rect x="750" y="540" width="40" height="24" rx="3" fill="#efefef"><title>welldone-cloud/aws-scps-for-sandbox-and-training-accounts, delete-encryption-key: Not covered</title></rect>
+<rect x="792" y="540" width="40" height="24" rx="3" fill="#efefef"><title>welldone-cloud/aws-scps-for-sandbox-and-training-accounts, share-snapshot: Not covered</title></rect>
+<rect x="834" y="540" width="40" height="24" rx="3" fill="#efefef"><title>welldone-cloud/aws-scps-for-sandbox-and-training-accounts, unapproved-model: Not covered</title></rect>
+<text x="890" y="556" font-size="12" fill="#191919">1</text>
+<text x="362" y="582" font-size="12" fill="#191919" text-anchor="end">infrahouse/terraform-aws-org-governance</text>
+<rect x="372" y="566" width="40" height="24" rx="3" fill="#efefef"><title>infrahouse/terraform-aws-org-governance, copy-data-out: Not covered</title></rect>
+<rect x="414" y="566" width="40" height="24" rx="3" fill="#efefef"><title>infrahouse/terraform-aws-org-governance, make-data-public: Not covered</title></rect>
+<rect x="456" y="566" width="40" height="24" rx="3" fill="#efefef"><title>infrahouse/terraform-aws-org-governance, stop-audit-logging: Not covered</title></rect>
+<rect x="498" y="566" width="40" height="24" rx="3" fill="#efefef"><title>infrahouse/terraform-aws-org-governance, delete-logs: Not covered</title></rect>
+<rect x="540" y="566" width="40" height="24" rx="3" fill="#efefef"><title>infrahouse/terraform-aws-org-governance, stop-threat-detection: Not covered</title></rect>
+<rect x="582" y="566" width="40" height="24" rx="3" fill="#efefef"><title>infrahouse/terraform-aws-org-governance, grant-self-admin: Not covered</title></rect>
+<rect x="624" y="566" width="40" height="24" rx="3" fill="#efefef"><title>infrahouse/terraform-aws-org-governance, create-access-key: Not covered</title></rect>
+<rect x="666" y="566" width="40" height="24" rx="3" fill="#efefef"><title>infrahouse/terraform-aws-org-governance, remove-own-limits: Not covered</title></rect>
+<rect x="708" y="566" width="40" height="24" rx="3" fill="#efefef"><title>infrahouse/terraform-aws-org-governance, use-banned-region: Not covered</title></rect>
+<rect x="750" y="566" width="40" height="24" rx="3" fill="#efefef"><title>infrahouse/terraform-aws-org-governance, delete-encryption-key: Not covered</title></rect>
+<rect x="792" y="566" width="40" height="24" rx="3" fill="#efefef"><title>infrahouse/terraform-aws-org-governance, share-snapshot: Not covered</title></rect>
+<rect x="834" y="566" width="40" height="24" rx="3" fill="#efefef"><title>infrahouse/terraform-aws-org-governance, unapproved-model: Not covered</title></rect>
+<text x="890" y="582" font-size="12" fill="#191919">0</text>
+<text x="362" y="610" font-size="11.5" fill="#666666" text-anchor="end">collections with any rule aimed at it, of 17</text>
+<text x="392.0" y="610" font-size="12" fill="#191919" text-anchor="middle">1</text>
+<text x="434.0" y="610" font-size="12" fill="#191919" text-anchor="middle">0</text>
+<text x="476.0" y="610" font-size="12" fill="#191919" text-anchor="middle">8</text>
+<text x="518.0" y="610" font-size="12" fill="#191919" text-anchor="middle">6</text>
+<text x="560.0" y="610" font-size="12" fill="#191919" text-anchor="middle">5</text>
+<text x="602.0" y="610" font-size="12" fill="#191919" text-anchor="middle">9</text>
+<text x="644.0" y="610" font-size="12" fill="#191919" text-anchor="middle">9</text>
+<text x="686.0" y="610" font-size="12" fill="#191919" text-anchor="middle">9</text>
+<text x="728.0" y="610" font-size="12" fill="#191919" text-anchor="middle">12</text>
+<text x="770.0" y="610" font-size="12" fill="#191919" text-anchor="middle">9</text>
+<text x="812.0" y="610" font-size="12" fill="#191919" text-anchor="middle">4</text>
+<text x="854.0" y="610" font-size="12" fill="#191919" text-anchor="middle">3</text>
+<rect x="24" y="640" width="40" height="20" rx="3" fill="#0f4a96"/>
+<text x="44.0" y="654.5" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle">Y</text>
+<text x="72" y="654.5" font-size="12" fill="#191919">Yes: denies the call outright</text>
+<rect x="464" y="640" width="40" height="20" rx="3" fill="#338ced"/>
+<text x="484.0" y="654.5" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle">C</text>
+<text x="512" y="654.5" font-size="12" fill="#191919">Conditional: denies it when a condition holds</text>
+<rect x="24" y="668" width="40" height="20" rx="3" fill="#84b9f3"/>
+<text x="44.0" y="682.5" font-size="11.5" font-weight="600" fill="#191919" text-anchor="middle">S</text>
+<text x="72" y="682.5" font-size="12" fill="#191919">Scoped: denies it for named resources only</text>
+<rect x="464" y="668" width="40" height="20" rx="3" fill="#efefef"/>
+<text x="512" y="682.5" font-size="12" fill="#191919">Not covered: no rule aimed at this call</text>
+</svg>

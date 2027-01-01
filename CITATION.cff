@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: If you use this tool or the study, please cite it as below.
+title: "guardrailcheck: which cloud guardrail stops an AI agent's role"
+type: software
+authors:
+  - family-names: Pagidipally
+    given-names: Amrut
+version: 0.1.0.dev0
+license: Apache-2.0
+abstract: >-
+  guardrailcheck assumes an AI agent's AWS role, makes 12 forbidden calls at
+  throwaway resources it builds itself, and reports which policy type stopped
+  each one. The repository includes a study of 17 public collections of
+  service control policies and resource control policies against those 12
+  calls, read statically and checked by live runs for three of them.
+keywords:
+  - AWS
+  - service control policies
+  - resource control policies
+  - permissions boundary
+  - AI agents
+  - cloud security

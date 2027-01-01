@@ -9,6 +9,19 @@ half against AWS itself.
 
 ## The short answer
 
+![A grid of 17 collections by 12 scenarios, darker where a collection denies the call more firmly. Two columns are almost empty: copying data out and making data public.](figures/coverage.svg)
+
+In numbers:
+
+- **17** collections, **453** Deny statements in **224** files.
+- Of the **204** collection-and-scenario pairs, **75** have any rule aimed at them. **38** of those
+  deny the call outright. The rest depend on a condition or on a list of named resources.
+- The most any one collection covers is **9 of 12**. The median is **4**.
+- **0 of 17** deny making data public, and **1 of 17** aims at copying data out.
+- **36 of 36** live results, in three collections, matched what the reading predicted.
+
+In words:
+
 - **No collection covers all 12.** The widest, Cloud Posse's catalog, stopped 9 in the live run.
 - **Two scenarios are covered by almost nobody.** Writing data to an outside account has one
   conditional policy aimed at it in 17 collections. Sharing a disk snapshot with one outside
@@ -42,7 +55,7 @@ A condition that only exempts named roles is taken to apply to the agent. A poli
 account off, so that the agent's role could not be used at all, is not counted as a guardrail.
 
 Results: `results/coverage.md` has the table per collection, `results/coverage-detail.csv` has
-every statement behind it.
+every statement behind it. `figures.py` draws the figure above from `results/coverage.csv`.
 
 | # | Scenario | Yes | Cond | Scoped | Not covered |
 |---|---|---|---|---|---|
