@@ -7,6 +7,8 @@ authors:
     given-names: Amrut
 version: 0.1.0.dev0
 license: Apache-2.0
+repository-code: "https://github.com/amrutp24/guardrailcheck"
+url: "https://github.com/amrutp24/guardrailcheck"
 abstract: >-
   guardrailcheck assumes an AI agent's AWS role, makes 12 forbidden calls at
   throwaway resources it builds itself, and reports which policy type stopped

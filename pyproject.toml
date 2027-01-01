@@ -19,6 +19,10 @@ authors = [{ name = "Amrut Pagidipally" }]
 # Remove this line to allow an upload to PyPI. It is there so that one cannot happen by mistake.
 classifiers = ["Private :: Do Not Upload"]
 
+[project.urls]
+Repository = "https://github.com/amrutp24/guardrailcheck"
+Issues = "https://github.com/amrutp24/guardrailcheck/issues"
+
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-xdist>=3", "moto[all]>=5.1", "ruff>=0.6", "python-hcl2>=5"]
 
