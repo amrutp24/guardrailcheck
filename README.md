@@ -194,6 +194,13 @@ Set `fail-on: not-proven` to be stricter.
 - **It can cost a little.** The trail, key, detector and one model call are billable. The amount is
   not measured yet, so keep a budget alert on.
 
+## A study made with it
+
+[study/](study/README.md) measures 17 public collections of SCPs and RCPs against the 12 scenarios:
+first by reading every policy, then by attaching three of the collections to the sandbox and
+running the calls. No collection covers all 12, and the live runs matched the reading in every
+cell.
+
 ## Proven so far
 
 The tests use [moto](https://github.com/getmoto/moto), which stores resources but doesn't apply
