@@ -275,7 +275,5 @@ how a success is undone.
 
 Apache-2.0: see [LICENSE](LICENSE). Copyright 2026-2027 Amrut Pagidipally.
 
-Two things are not covered by that license: the public policies the study reads, which are listed
-in `study/corpus.txt` and not copied here, and the
-[AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) in the diagram, which remain
-AWS's.
+The public policies the study reads are not covered by that license. They are listed in
+`study/corpus.txt` and are not copied here.
