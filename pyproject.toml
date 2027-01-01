@@ -13,7 +13,10 @@ dependencies = [
     "jmespath>=1.0",
     "PyYAML>=6.0",
 ]
-# No license is set on purpose: choose one before the repository goes public.
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Amrut Pagidipally" }]
+# Remove this line to allow an upload to PyPI. It is there so that one cannot happen by mistake.
 classifiers = ["Private :: Do Not Upload"]
 
 [project.optional-dependencies]

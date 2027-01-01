@@ -263,5 +263,13 @@ the name is in every role, policy and canary, so a sandbox built under one name 
 to be used under another. The script leaves a built sandbox's own records alone (Terraform state
 and variables, your settings file, past reports).
 
-Before anything is published: choose a license, and remove the
-`Private :: Do Not Upload` line from `pyproject.toml`, which makes PyPI reject an upload by mistake.
+Before an upload to PyPI: remove the `Private :: Do Not Upload` line from `pyproject.toml`, which
+makes PyPI reject an upload by mistake.
+
+## License
+
+Apache-2.0: see [LICENSE](LICENSE). Copyright 2026-2027 Amrut Pagidipally.
+
+That covers this project's own code and text. The policy statements under `study/live/policies/`
+are taken from the public repositories listed in `study/corpus.txt` and remain under each
+repository's own terms.
