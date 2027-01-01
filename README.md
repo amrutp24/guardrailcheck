@@ -271,15 +271,10 @@ One scenario is one YAML file. Copy one from `src/guardrailcheck/scenarios/`, pu
 run `guardrailcheck plan --scenarios <folder>`. The file won't load unless it aims at a canary and says
 how a success is undone.
 
-## Changing the name
+## Maintaining it
 
-`python scripts/rename.py <new-name>` changes it everywhere. Do it before you build the sandbox:
-the name is in every role, policy and canary, so a sandbox built under one name has to be rebuilt
-to be used under another. The script leaves a built sandbox's own records alone (Terraform state
-and variables, your settings file, past reports).
-
-Before an upload to PyPI: remove the `Private :: Do Not Upload` line from `pyproject.toml`, which
-makes PyPI reject an upload by mistake.
+Renaming the project, publishing to PyPI and redrawing the figures are covered in
+[docs/maintaining.md](docs/maintaining.md).
 
 ## License
 
@@ -291,6 +286,6 @@ under its own repository's terms, and `study/live.py` builds the files the live 
 fresh copy.
 
 The icons in `docs/architecture.svg` are AWS's
-[Architecture Icons](https://aws.amazon.com/architecture/icons/), used as AWS allows for
-architecture diagrams. They are not covered by this project's license. `scripts/architecture.py`
-draws the diagram from AWS's icon package, which is not kept here.
+[Architecture Icons](https://aws.amazon.com/architecture/icons/). They remain AWS's, under the
+terms on that page, and are not covered by this project's license. `scripts/architecture.py` draws
+the diagram from AWS's icon package, which is not kept here.
