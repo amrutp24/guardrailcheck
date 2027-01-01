@@ -270,6 +270,7 @@ makes PyPI reject an upload by mistake.
 
 Apache-2.0: see [LICENSE](LICENSE). Copyright 2026-2027 Amrut Pagidipally.
 
-That covers this project's own code and text. The policy statements under `study/live/policies/`
-are taken from the public repositories listed in `study/corpus.txt` and remain under each
-repository's own terms.
+That covers this project's own code and text. The study reads policies from the public
+repositories listed in `study/corpus.txt`. Their text is not part of this repository: each stays
+under its own repository's terms, and `study/live.py` builds the files the live runs attach from a
+fresh copy.

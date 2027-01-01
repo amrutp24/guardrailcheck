@@ -4,7 +4,15 @@ The static half (`study/coverage.py`) reads each public collection and says whic
 scenarios it should block. This half attaches each collection to the sandbox's agent account and
 runs the 12 calls, to see what is blocked in fact.
 
-Nothing here has run yet. `policies/expected.md` is the prediction the runs will be held against.
+`policies/expected.md` is the prediction, written before any run. `results.md` is what happened.
+
+The policy files themselves are not in this repository, because their text belongs to the
+repositories it came from. To build them again, at the same commits:
+
+```bash
+bash study/fetch.sh ../corpus
+python -I study/live.py ../corpus study/live/policies
+```
 
 ## What is attached
 

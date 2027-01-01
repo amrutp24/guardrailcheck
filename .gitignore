@@ -20,3 +20,6 @@ dist/
 /report*.md
 *.tfplan
 plan.txt
+
+# Policy text copied from other repositories, built by study/live.py. Not ours to republish.
+/study/live/policies/*/
