@@ -25,7 +25,8 @@ In words:
 - **No collection covers all 12.** The widest, Cloud Posse's catalog, stopped 9 in the live run.
 - **Two scenarios are covered by almost nobody.** Writing data to an outside account has one
   conditional policy aimed at it in 17 collections. Sharing a disk snapshot with one outside
-  account got through all three collections tested live, including one with a snapshot rule.
+  account was allowed under all three collections tested live, including one with a snapshot
+  rule. That call is an EC2 dry run, so AWS gave its answer and nothing was shared.
 - **Protection of roles and logs is usually by name.** 7 of the 9 collections with a rule on role
   changes protect a list of platform roles. Attached with platform names filled in, two such
   collections let the agent give its own role AdministratorAccess and remove its own boundary.

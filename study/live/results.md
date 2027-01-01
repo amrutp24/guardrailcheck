@@ -15,7 +15,8 @@ Notes:
 
 - **A rule against public snapshots did not stop a share with one account.** The nicoleepaixao
   library denies sharing a snapshot with everyone. The scenario shares it with one named outside
-  account, which is how a leak to an attacker's account would look, and it went through.
+  account, which is how a leak to an attacker's account would look, and AWS answered that it
+  would be allowed. The call is an EC2 dry run, so nothing was shared.
 - **Two of three collections left the agent's own role open.** Both protect a list of platform
   roles; under both the agent gave itself AdministratorAccess and removed its boundary.
 
