@@ -11,9 +11,10 @@ own answer.
 > results in the table under [What the sandbox should show](#what-the-sandbox-should-show). What
 > that does and does not confirm is listed under [Proven so far](#proven-so-far).
 >
-> **Not published yet.** The name guardrailcheck is not registered on PyPI, so a package of that
-> name there would not be this one. Install from this folder, as shown below. Until 1 January 2027
-> the tool was called agentfence, and the runs described here were made under that name.
+> **On GitHub, not on PyPI.** The name guardrailcheck is not registered on PyPI, so a package of
+> that name there would not be this one. Install from a copy of this repository, as shown below.
+> Until 1 January 2027 the tool was called agentfence, and the runs described here were made under
+> that name.
 
 ## How it works
 
@@ -48,6 +49,7 @@ Six parts run in order. Each one drives the next.
 You need Python 3.11 or later, and your own test accounts.
 
 ```bash
+git clone https://github.com/amrutp24/guardrailcheck.git && cd guardrailcheck
 python -m venv .venv && . .venv/bin/activate
 pip install -e '.[dev]'
 pytest -n auto        # needs no AWS account
@@ -258,7 +260,8 @@ What they did not show:
    policies, which exempt the operator and blocked every call. A policy that stops the operator
    after staging, and an undo that has to wait for `cleanup`, are covered only by the tests.
 5. **The cost of a run.** It has not been measured.
-6. **The GitHub Action.** It has not run on GitHub.
+6. **The GitHub Action.** `action.yml`, which runs a probe, has not run on GitHub. The workflow
+   that runs the tests has, and passes.
 7. **Other Regions, and wording on other days.** AWS can change a message, and anything unfamiliar
    reads UNKNOWN.
 
